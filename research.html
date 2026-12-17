@@ -136,6 +136,7 @@ a{color:inherit;text-decoration:none}
     <div class="nav-links">
       <a href="/" class="nav-link">Home</a>
       <a href="/research.html" class="nav-link active">Research</a>
+      <a href="/foundry.html" class="nav-link">Foundry</a>
       <a href="/haven.html" class="nav-link">Haven C++</a>
       <a href="/ash.html" class="nav-link">Ash</a>
       <a href="/models.html" class="nav-link">Models</a>
@@ -510,6 +511,24 @@ a{color:inherit;text-decoration:none}
     <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:28px;max-width:600px">Active infrastructure projects supporting Grey Liquid Labs research. Formal papers in progress.</p>
     <div class="infra-grid">
       <div class="infra-card">
+        <div class="infra-icon">🔥</div>
+        <h3>Ash Forge (10 Studios)</h3>
+        <div><span class="infra-badge csharp">Zero-NuGet .NET 10</span></div>
+        <p>Complete sovereign model creation foundry: Data, Mind, Diffusion, LoRA, Vocal, Musical (48 kHz FGLA vocoder), Video (25.84× 3D Causal .vflat), Mesh (DCT-4 Tri-Plane + Surface Nets), Avatar (VRM 1.0 + 15-viseme WAV lip-sync), and Arena Forge (Blind A/B Bradley-Terry Elo). <a href="/foundry.html" style="color:var(--cyan-light);font-weight:600">View all 10 studios →</a></p>
+      </div>
+      <div class="infra-card">
+        <div class="infra-icon">🏛️</div>
+        <h3>haven-cpp</h3>
+        <div><span class="infra-badge cpp">ISO C++20 · TPU v6e</span></div>
+        <p>Bare-metal zero-Python LLM &amp; multimodal inference engine compiling Gemma 4 and Ava 26B-A4B MoE onto Google Cloud TPU v6e via OpenXLA PJRT (9,871.4 tok/s B=256) plus native CUDA and AVX2/FMA kernels. <a href="/haven.html" style="color:var(--cyan-light);font-weight:600">Benchmarks →</a></p>
+      </div>
+      <div class="infra-card">
+        <div class="infra-icon">🎨</div>
+        <h3>haven-diffusion &amp; haven-voice</h3>
+        <div><span class="infra-badge cpp">Clean-Room C++20</span></div>
+        <p>Zero-dependency C++20 image diffusion and neural voice runtimes consuming HavenBundle / HavenVoiceBundle SafeTensors &amp; GGUF v3 weights forged inside Ash Forge studios.</p>
+      </div>
+      <div class="infra-card">
         <div class="infra-icon">⚡</div>
         <h3>ash.cpp</h3>
         <div><span class="infra-badge cpp">C++</span></div>
@@ -517,15 +536,15 @@ a{color:inherit;text-decoration:none}
       </div>
       <div class="infra-card">
         <div class="infra-icon">🔧</div>
-        <h3>ash-server</h3>
+        <h3>ash-server / haven-server-cs</h3>
         <div><span class="infra-badge csharp">C# / ASP.NET Core</span></div>
-        <p>ASP.NET Core autonomous agent framework — the current production runtime for Ash. WebSocket-based, replaced OpenClaw architecture. Enables the session-persistent autonomy behaviors documented in research.</p>
+        <p>Hardened .NET 10 autonomous agent and AI control plane powering Ash and the Haven AI Suite — uniting local LLMs, Diffusion, Voice, Hybrid RAG, Compute Grid v2, and 64-bit HMB persistence.</p>
       </div>
       <div class="infra-card">
         <div class="infra-icon">🏗️</div>
-        <h3>gemma4-turbo Pipeline</h3>
+        <h3>gemma4-turbo &amp; Ava MoE Pipeline</h3>
         <div><span class="infra-badge pipeline">Quantization Pipeline</span></div>
-        <p>Custom quantization pipeline producing IQ4_XS model variants from Google's Gemma 4 architecture. Targets 8GB consumer RAM devices. Used to produce all published gemma4-turbo variants (17.3K+ downloads).</p>
+        <p>Custom quantization pipeline producing vision-preserved IQ4_XS and Ava 26B-A4B MoE model variants targeting consumer RAM and edge TPU deployments (33K+ total downloads).</p>
       </div>
     </div>
   </div>
@@ -548,10 +567,11 @@ a{color:inherit;text-decoration:none}
       </div>
       <div>
         <h4>Projects</h4>
+        <a href="/foundry.html">Ash Forge Foundry (10)</a>
         <a href="/haven.html">Haven C++ Engine</a>
         <a href="/ash.html">Ash AI System</a>
         <a href="/models.html">Published Models</a>
-        <a href="https://github.com/ssfdre38/grey-liquid-labs">GitHub</a>
+        <a href="https://ash-forge.com" target="_blank">ash-forge.com ↗</a>
       </div>
       <div>
         <h4>Connect</h4>
