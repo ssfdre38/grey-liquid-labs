@@ -1,0 +1,69 @@
+<!-- Copyright (C) 2026 Daniel Elliott / Barrer Software. All rights reserved. -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-LoraForge-Commercial -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
+  <defs>
+    <linearGradient id="dfBg" x1="80" y1="40" x2="432" y2="472" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#172336"/>
+      <stop offset="52%" stop-color="#0D1420"/>
+      <stop offset="100%" stop-color="#080B12"/>
+    </linearGradient>
+    <linearGradient id="dfRim" x1="64" y1="64" x2="448" y2="448" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22D3EE"/>
+      <stop offset="50%" stop-color="#06B6D4"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+    <radialGradient id="dfGlow" cx="256" cy="248" r="175" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.30"/>
+      <stop offset="50%" stop-color="#06B6D4" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#0D1420" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="dfFrame" x1="130" y1="145" x2="382" y2="365" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#67E8F9"/>
+      <stop offset="50%" stop-color="#06B6D4"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+    <linearGradient id="dfPeak1" x1="150" y1="220" x2="290" y2="345" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A78BFA"/>
+      <stop offset="100%" stop-color="#4C1D95"/>
+    </linearGradient>
+    <linearGradient id="dfPeak2" x1="230" y1="205" x2="368" y2="345" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#67E8F9"/>
+      <stop offset="55%" stop-color="#06B6D4"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+    <filter id="dfBlur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Outer Rounded Hexagon -->
+  <path d="M 234 31 Q 256 18 278 31 L 434 121 Q 456 134 456 160 L 456 352 Q 456 378 434 391 L 278 481 Q 256 494 234 481 L 78 391 Q 56 378 56 352 L 56 160 Q 56 134 78 121 Z"
+        fill="url(#dfBg)" stroke="url(#dfRim)" stroke-width="20" stroke-linejoin="round"/>
+  <path d="M 238 50 Q 256 40 274 50 L 418 133 Q 436 144 436 164 L 436 348 Q 436 368 418 379 L 274 462 Q 256 472 238 462 L 94 379 Q 76 368 76 348 L 76 164 Q 76 144 94 133 Z"
+        fill="url(#dfGlow)" stroke="#FFFFFF" stroke-opacity="0.10" stroke-width="3"/>
+
+  <!-- Denoising Latent Grid (left-to-right emergence from noise blocks into crystal canvas) -->
+  <g opacity="0.55">
+    <rect x="116" y="128" width="22" height="22" rx="5" fill="#8B5CF6" opacity="0.5"/>
+    <rect x="148" y="114" width="18" height="18" rx="4" fill="#22D3EE" opacity="0.7"/>
+    <rect x="126" y="160" width="16" height="16" rx="4" fill="#10B981" opacity="0.6"/>
+  </g>
+
+  <!-- Forged Image Canvas Frame -->
+  <rect x="134" y="156" width="244" height="200" rx="22" fill="#0B101B" stroke="url(#dfFrame)" stroke-width="12"/>
+
+  <!-- Synthesized Latent Peaks (Diffusion Emergence) -->
+  <path d="M 148 342 L 222 232 L 288 342 Z" fill="url(#dfPeak1)"/>
+  <path d="M 226 342 L 298 214 L 364 342 Z" fill="url(#dfPeak2)"/>
+
+  <!-- Radiant Latent Sun / Flow Node -->
+  <g filter="url(#dfBlur)">
+    <circle cx="204" cy="204" r="22" fill="#ECFEFF"/>
+    <circle cx="204" cy="204" r="14" fill="#22D3EE"/>
+  </g>
+
+  <!-- Crisp Latent Patch Sparkles -->
+  <path d="M 358 116 L 370 132 L 358 148 L 346 132 Z" fill="#6EE7B7" filter="url(#dfBlur)"/>
+  <path d="M 392 162 L 400 172 L 392 182 L 384 172 Z" fill="#A78BFA"/>
+</svg>

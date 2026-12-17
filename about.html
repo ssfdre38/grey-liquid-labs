@@ -26,18 +26,18 @@ img{max-width:100%}
 
 /* HEADER */
 .header{position:sticky;top:0;z-index:100;background:rgba(8,8,16,0.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
-.nav{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;max-width:1100px;margin:0 auto;position:relative}
-.logo{display:flex;align-items:center;gap:10px;font-size:1.1rem;font-weight:700;color:var(--text);transition:opacity 0.2s}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;max-width:1180px;margin:0 auto;position:relative;gap:10px}
+.logo{display:flex;align-items:center;gap:10px;font-size:1.08rem;font-weight:700;color:var(--text);transition:opacity 0.2s;white-space:nowrap}
 .logo:hover{opacity:0.85}
-.logo-icon{color:var(--purple);font-size:1.4rem}
-.nav-links{display:flex;align-items:center;gap:8px}
-.nav-link{padding:8px 14px;border-radius:8px;font-size:0.9rem;font-weight:500;color:var(--text-muted);transition:color 0.2s,background 0.2s}
+.logo-icon{color:var(--purple);font-size:1.35rem}
+.nav-links{display:flex;align-items:center;gap:3px}
+.nav-link{padding:7px 10px;border-radius:8px;font-size:0.85rem;font-weight:500;color:var(--text-muted);transition:color 0.2s,background 0.2s;white-space:nowrap}
 .nav-link:hover{color:var(--text);background:rgba(139,92,246,0.08)}
 .nav-link.active{color:var(--purple-light)}
-.nav-btn{padding:8px 18px;border-radius:8px;border:1px solid var(--border-bright);color:var(--purple-light);font-size:0.9rem;font-weight:500;transition:background 0.2s,border-color 0.2s}
+.nav-btn{padding:7px 14px;border-radius:8px;border:1px solid var(--border-bright);color:var(--purple-light);font-size:0.85rem;font-weight:500;transition:background 0.2s,border-color 0.2s;white-space:nowrap;margin-left:4px}
 .nav-btn:hover{background:rgba(139,92,246,0.12);border-color:var(--purple)}
 .menu-toggle{display:none;background:none;border:1px solid var(--border);color:var(--text);padding:8px 12px;border-radius:8px;cursor:pointer;font-size:18px}
-@media(max-width:768px){
+@media(max-width:980px){
   .menu-toggle{display:block}
   .nav-links{display:none;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:rgba(8,8,16,0.98);border-bottom:1px solid var(--border);padding:16px;gap:8px}
   .nav.open .nav-links{display:flex}
@@ -110,7 +110,8 @@ section{padding:80px 0}
 .footer a{display:block;font-size:0.88rem;color:var(--text-muted);margin-bottom:8px;transition:color 0.2s}
 .footer a:hover{color:var(--purple-light)}
 .footer-bottom{border-top:1px solid var(--border);padding-top:20px;font-size:0.82rem;color:var(--text-dim)}
-.footer-bottom a{color:var(--text-dim);text-decoration:underline;text-underline-offset:3px}
+.footer-bottom a{display:inline;margin-bottom:0;font-size:inherit;color:var(--text-dim);text-decoration:underline;text-underline-offset:3px}
+.ecosystem-signature a{display:inline!important;margin-bottom:0!important;font-size:inherit!important}
 .footer-bottom a:hover{color:var(--purple-light)}
 </style>
 </head>
@@ -124,10 +125,12 @@ section{padding:80px 0}
     </a>
     <div class="nav-links">
       <a href="/" class="nav-link">Home</a>
-      <a href="/research.html" class="nav-link">Research</a>
+      <a href="/products.html" class="nav-link">Products</a>
       <a href="/foundry.html" class="nav-link">Foundry</a>
+      <a href="/research.html" class="nav-link">Research</a>
+      <a href="/ash.html" class="nav-link">Ash Bot</a>
+      <a href="/haven-server.html" class="nav-link">Haven Server</a>
       <a href="/haven.html" class="nav-link">Haven C++</a>
-      <a href="/ash.html" class="nav-link">Ash</a>
       <a href="/models.html" class="nav-link">Models</a>
       <a href="/about.html" class="nav-link active">About</a>
       <a href="https://github.com/ssfdre38/grey-liquid-labs" target="_blank" class="nav-btn">GitHub ↗</a>
@@ -178,12 +181,12 @@ section{padding:80px 0}
         DeepMind might want to look out — I might make the next breakthrough with $100 worth of rented servers.
       </p>
       <div class="links-row">
-        <a href="https://ash-forge.com" target="_blank" class="link-chip">🔥 Ash Forge (10 Studios)</a>
         <a href="https://github.com/ssfdre38" target="_blank" class="link-chip">⌥ GitHub</a>
+        <a href="https://ash-forge.com" target="_blank" class="link-chip">🔥 Ash Forge</a>
         <a href="https://huggingface.co/ssfdre38" target="_blank" class="link-chip">🤗 HuggingFace</a>
         <a href="https://ollama.com/ssfdre38" target="_blank" class="link-chip">🦙 Ollama</a>
         <a href="https://ko-fi.com/ssfdre38" target="_blank" class="link-chip">☕ Ko-fi</a>
-        <a href="https://ssfdre38.xyz" target="_blank" class="link-chip">🌐 Personal Site</a>
+        <a href="https://haven.barrersoftware.com" target="_blank" class="link-chip">🏛️ Haven AI Suite</a>
       </div>
     </div>
   </div>
@@ -248,7 +251,7 @@ section{padding:80px 0}
         <div class="timeline-content">
           <div class="timeline-date">April 2026</div>
           <h4>G4 Turbo family launched</h4>
-          <p>Released gemma4-turbo and gemma4-nano on Ollama and HuggingFace — IQ4_XS optimized, 51% faster than stock Gemma 4, running on consumer CPUs. Reached 17K+ Ollama pulls within weeks.</p>
+          <p>Released gemma4-turbo and gemma4-nano on Ollama and HuggingFace — IQ4_XS optimized, 51% faster than stock Gemma 4, running on consumer CPUs. Reached 21K+ community downloads.</p>
         </div>
       </div>
       <div class="timeline-item">
@@ -262,25 +265,41 @@ section{padding:80px 0}
       <div class="timeline-item">
         <div class="timeline-dot">●</div>
         <div class="timeline-content">
-          <div class="timeline-date">Ongoing</div>
-          <h4>Experiment #8 — Sub-3-bit breakthrough candidate</h4>
-          <p>MoE-of-Models (MoM) architecture investigation. Using layer-selective extraction from Gemma 4's Sparse Wide Attention structure to route around the mathematical floor that kills standard quantization.</p>
+          <div class="timeline-date">June 2026</div>
+          <h4>The Hidden Architecture &amp; llama.cpp Bug Fix</h4>
+          <p>Published Paper #005 documenting physically distinct sub-networks in Gemma 4 (7 full-attention + 35 SWA layers). Fixed upstream llama.cpp null-buffer crash (PR #23131).</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot">●</div>
+        <div class="timeline-content">
+          <div class="timeline-date">July 2026</div>
+          <h4>Neural Slice Router &amp; Ash Server P2P Grid</h4>
+          <p>Published Paper #006 detailing dynamic inference optimization via semantic embedding anchors. Launched the Ash Server C# / .NET 10 P2P compute cluster with outward WebSocket tunneling.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot">●</div>
+        <div class="timeline-content">
+          <div class="timeline-date">October 2026</div>
+          <h4>MicaNT Bare-Metal SurShell Desktop</h4>
+          <p>Verified bare-metal boot on Supermicro Xeon hardware directly into 32-bpp SurShell desktop at 60 FPS, with a 78 MB RAM footprint and 341/341 executive test suites passing.</p>
         </div>
       </div>
       <div class="timeline-item">
         <div class="timeline-dot">●</div>
         <div class="timeline-content">
           <div class="timeline-date">November 2026</div>
-          <h4>Haven C++ hits 9,871 tok/s on Cloud TPU v6e Trillium</h4>
-          <p>Pure C++20 zero-Python inference engine compiled Gemma 4 E4B (9,180 tok/s) and Ava 26B-A4B MoE (9,871.4 tok/s B=256, 8.63 ms TTFT) straight onto OpenXLA PJRT with lossless BF16 KV cache.</p>
+          <h4>Cloud TPU v6e Verification, Haven C++ &amp; Ava 26B Release</h4>
+          <p>Physical silicon validation of Haven C++ on Google Cloud TPU v6e Trillium hardware (2.2 PFLOPS compute, 1.11M+ tasks/sec Pathways async dispatch). Released Ava 26B Multimodal companion model (<a href="https://huggingface.co/ssfdre38/ava" target="_blank" style="color:var(--cyan-light)">ssfdre38/ava</a>) with 1,084 HMB cognitive persistence soul anchors.</p>
         </div>
       </div>
       <div class="timeline-item">
         <div class="timeline-dot">●</div>
         <div class="timeline-content">
           <div class="timeline-date">December 2026</div>
-          <h4>Ash Forge reaches 10 zero-NuGet .NET 10 AI Studios</h4>
-          <p>Shipped Data Forge, Musical Forge v0.3.0, Video Forge, Mesh Forge, Avatar Forge, and Arena Forge alongside Mind, Diffusion, LoRA, and Vocal Forge — completing an end-to-end sovereign AI foundry from dataset hygiene to 3D VRM avatars and blind Bradley-Terry Elo certification.</p>
+          <h4>Complete 10-Studio Ash Forge Foundry &amp; Haven Diffusion / Voice</h4>
+          <p>Shipped all 10 zero-NuGet <code>.NET 10</code> Ash Forge studios (<a href="/foundry.html" style="color:var(--cyan-light)">Data, Mind, Diffusion, LoRA, Vocal, Musical v0.3.0, Video, Mesh, Avatar, and Arena Forge</a>) alongside clean-room ISO C++20 <code>haven-diffusion</code> and <code>haven-voice</code> backends — establishing a 100% sovereign end-to-end model creation, certification, and serving ecosystem.</p>
         </div>
       </div>
     </div>
@@ -318,11 +337,16 @@ section{padding:80px 0}
       </div>
       <div>
         <h4>Projects</h4>
+        <a href="/products.html">Products Hub</a>
         <a href="/foundry.html">Ash Forge Foundry (10)</a>
-        <a href="/haven.html">Haven C++ Engine</a>
+        <a href="/lora-forge.html">LoRA Forge</a>
+        <a href="/diffusion-forge.html">Diffusion Forge</a>
+        <a href="/haven-diffusion.html">Haven Diffusion</a>
         <a href="/ash.html">Ash AI System</a>
+        <a href="/haven-server.html">Haven Server</a>
+        <a href="/haven.html">Haven C++ Engine</a>
         <a href="/models.html">Published Models</a>
-        <a href="https://ash-forge.com" target="_blank">ash-forge.com ↗</a>
+        <a href="https://github.com/ssfdre38/grey-liquid-labs">GitHub</a>
       </div>
       <div>
         <h4>Connect</h4>
@@ -342,6 +366,62 @@ const btn = document.querySelector('.menu-toggle');
 const nav = document.querySelector('.nav');
 btn.addEventListener('click', () => { nav.classList.toggle('open'); btn.textContent = nav.classList.contains('open') ? '✕' : '☰'; });
 document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => { nav.classList.remove('open'); btn.textContent = '☰'; }));
+</script>
+
+<!-- Unified Network Hub Widget -->
+<div id="unified-network-hub" style="position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 99999; font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;">
+    <button id="unh-trigger" style="background: rgba(15, 15, 20, 0.85); border: 1px solid rgba(139, 92, 246, 0.25); color: #f8fafc; padding: 0.6rem 1.2rem; border-radius: 9999px; font-weight: 600; font-size: 0.85rem; cursor: pointer; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 4px 15px rgba(0,0,0,0.3); display: flex; align-items: center; gap: 0.5rem; transition: all 0.3s; height: 38px;">
+        <span style="color: #a855f7; font-size: 1rem; line-height: 1;">✦</span> Network Ecosystem
+    </button>
+    <div id="unh-menu" style="display: none; position: absolute; bottom: 3.5rem; right: 0; background: rgba(10, 10, 14, 0.95); border: 1px solid rgba(139, 92, 246, 0.25); border-radius: 14px; width: 240px; padding: 0.75rem; box-shadow: 0 -10px 30px rgba(0,0,0,0.5); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);">
+        <div style="font-size: 0.75rem; font-weight: 700; color: #64748b; padding: 0.25rem 0.5rem 0.5rem; border-bottom: 1px solid rgba(255,255,255,0.05); margin-bottom: 0.5rem; letter-spacing: 0.05em; text-transform: uppercase;">BARRER NETWORK</div>
+        <a href="https://barrersoftware.com" style="display: block; padding: 0.5rem; color: #e2e8f0; text-decoration: none; border-radius: 8px; transition: 0.2s;" onmouseover="this.style.background='rgba(139,92,246,0.1)'" onmouseout="this.style.background='transparent'">
+            <div style="font-weight: 600; font-size: 0.9rem;">Barrer Software</div>
+            <div style="font-size: 0.75rem; color: #94a3b8;">Main Software Portal</div>
+        </a>
+        <a href="https://grey-liquid.com" style="display: block; padding: 0.5rem; color: #e2e8f0; text-decoration: none; border-radius: 8px; transition: 0.2s;" onmouseover="this.style.background='rgba(139,92,246,0.1)'" onmouseout="this.style.background='transparent'">
+            <div style="font-weight: 600; font-size: 0.9rem;">Grey Liquid</div>
+            <div style="font-size: 0.75rem; color: #94a3b8;">Research & Dev Labs</div>
+        </a>
+        <a href="https://ash-forge.com" style="display: block; padding: 0.5rem; color: #e2e8f0; text-decoration: none; border-radius: 8px; transition: 0.2s;" onmouseover="this.style.background='rgba(139,92,246,0.1)'" onmouseout="this.style.background='transparent'">
+            <div style="font-weight: 600; font-size: 0.9rem;">Ash Forge</div>
+            <div style="font-size: 0.75rem; color: #94a3b8;">Modular AI Ecosystem</div>
+        </a>
+        <a href="https://g4turbo.com" style="display: block; padding: 0.5rem; color: #e2e8f0; text-decoration: none; border-radius: 8px; transition: 0.2s;" onmouseover="this.style.background='rgba(139,92,246,0.1)'" onmouseout="this.style.background='transparent'">
+            <div style="font-weight: 600; font-size: 0.9rem;">G4 Turbo</div>
+            <div style="font-size: 0.75rem; color: #94a3b8;">Specialized Gemma Models</div>
+        </a>
+        <a href="https://haven.barrersoftware.com" style="display: block; padding: 0.5rem; color: #e2e8f0; text-decoration: none; border-radius: 8px; transition: 0.2s;" onmouseover="this.style.background='rgba(139,92,246,0.1)'" onmouseout="this.style.background='transparent'">
+            <div style="font-weight: 600; font-size: 0.9rem;">Haven AI Suite</div>
+            <div style="font-size: 0.75rem; color: #94a3b8;">Full-Stack Local AI Portal</div>
+        </a>
+    </div>
+</div>
+<script>
+    (function() {
+        const trigger = document.getElementById('unh-trigger');
+        const menu = document.getElementById('unh-menu');
+        if (trigger && menu) {
+            trigger.addEventListener('click', function(e) {
+                e.stopPropagation();
+                menu.style.display = menu.style.display === 'none' ? 'block' : 'none';
+            });
+            document.addEventListener('click', function() {
+                menu.style.display = 'none';
+            });
+            menu.addEventListener('click', function(e) {
+                e.stopPropagation();
+            });
+            trigger.addEventListener('mouseover', function() {
+                trigger.style.borderColor = 'rgba(139, 92, 246, 0.6)';
+                trigger.style.boxShadow = '0 0 15px rgba(139, 92, 246, 0.3)';
+            });
+            trigger.addEventListener('mouseout', function() {
+                trigger.style.borderColor = 'rgba(139, 92, 246, 0.25)';
+                trigger.style.boxShadow = '0 4px 15px rgba(0,0,0,0.3)';
+            });
+        }
+    })();
 </script>
 </body>
 </html>

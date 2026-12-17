@@ -30,14 +30,14 @@ code{font-family:'JetBrains Mono',monospace;font-size:0.84em;background:rgba(139
 .logo{display:flex;align-items:center;gap:10px;font-size:1.1rem;font-weight:700;color:var(--text);transition:opacity 0.2s}
 .logo:hover{opacity:0.85}
 .logo-icon{color:var(--purple);font-size:1.4rem}
-.nav-links{display:flex;align-items:center;gap:8px}
-.nav-link{padding:8px 14px;border-radius:8px;font-size:0.9rem;font-weight:500;color:var(--text-muted);transition:color 0.2s,background 0.2s}
+.nav-links{display:flex;align-items:center;gap:4px}
+.nav-link{padding:7px 11px;border-radius:8px;font-size:0.86rem;font-weight:500;color:var(--text-muted);transition:color 0.2s,background 0.2s;white-space:nowrap}
 .nav-link:hover{color:var(--text);background:rgba(139,92,246,0.08)}
 .nav-link.active{color:var(--purple-light)}
-.nav-btn{padding:8px 18px;border-radius:8px;border:1px solid var(--border-bright);color:var(--purple-light);font-size:0.9rem;font-weight:500;transition:background 0.2s,border-color 0.2s}
+.nav-btn{padding:7px 15px;border-radius:8px;border:1px solid var(--border-bright);color:var(--purple-light);font-size:0.86rem;font-weight:500;transition:background 0.2s,border-color 0.2s;white-space:nowrap;margin-left:4px}
 .nav-btn:hover{background:rgba(139,92,246,0.12);border-color:var(--purple)}
 .menu-toggle{display:none;background:none;border:1px solid var(--border);color:var(--text);padding:8px 12px;border-radius:8px;cursor:pointer;font-size:18px}
-@media(max-width:768px){
+@media(max-width:920px){
   .menu-toggle{display:block}
   .nav-links{display:none;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:rgba(8,8,16,0.98);border-bottom:1px solid var(--border);padding:16px;gap:8px}
   .nav.open .nav-links{display:flex}
@@ -163,7 +163,8 @@ tr.highlight-row td{background:rgba(16,185,129,0.06)}
 .footer a{display:block;font-size:0.88rem;color:var(--text-muted);margin-bottom:8px;transition:color 0.2s}
 .footer a:hover{color:var(--purple-light)}
 .footer-bottom{border-top:1px solid var(--border);padding-top:20px;font-size:0.82rem;color:var(--text-dim)}
-.footer-bottom a{color:var(--text-dim);text-decoration:underline;text-underline-offset:3px}
+.footer-bottom a{display:inline;margin-bottom:0;font-size:inherit;color:var(--text-dim);text-decoration:underline;text-underline-offset:3px}
+.ecosystem-signature a{display:inline!important;margin-bottom:0!important;font-size:inherit!important}
 .footer-bottom a:hover{color:var(--purple-light)}
 </style>
 </head>
@@ -177,8 +178,8 @@ tr.highlight-row td{background:rgba(16,185,129,0.06)}
     </a>
     <div class="nav-links">
       <a href="/" class="nav-link">Home</a>
+      <a href="/products.html" class="nav-link">Products</a>
       <a href="/research.html" class="nav-link">Research</a>
-      <a href="/foundry.html" class="nav-link">Foundry</a>
       <a href="/haven.html" class="nav-link active">Haven C++</a>
       <a href="/ash.html" class="nav-link">Ash</a>
       <a href="/models.html" class="nav-link">Models</a>
@@ -603,7 +604,10 @@ tr.highlight-row td{background:rgba(16,185,129,0.06)}
       </div>
       <div>
         <h4>Projects</h4>
-        <a href="/foundry.html">Ash Forge Foundry (10)</a>
+        <a href="/products.html">Products Hub</a>
+        <a href="/lora-forge.html">LoRA Forge</a>
+        <a href="/diffusion-forge.html">Diffusion Forge</a>
+        <a href="/haven-diffusion.html">Haven Diffusion</a>
         <a href="/haven.html">Haven C++ Engine</a>
         <a href="/ash.html">Ash AI System</a>
         <a href="/models.html">Published Models</a>

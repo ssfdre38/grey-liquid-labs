@@ -29,14 +29,14 @@ a{color:inherit;text-decoration:none}
 .logo{display:flex;align-items:center;gap:10px;font-size:1.1rem;font-weight:700;color:var(--text);transition:opacity 0.2s}
 .logo:hover{opacity:0.85}
 .logo-icon{color:var(--purple);font-size:1.4rem}
-.nav-links{display:flex;align-items:center;gap:8px}
-.nav-link{padding:8px 14px;border-radius:8px;font-size:0.9rem;font-weight:500;color:var(--text-muted);transition:color 0.2s,background 0.2s}
+.nav-links{display:flex;align-items:center;gap:4px}
+.nav-link{padding:7px 11px;border-radius:8px;font-size:0.86rem;font-weight:500;color:var(--text-muted);transition:color 0.2s,background 0.2s;white-space:nowrap}
 .nav-link:hover{color:var(--text);background:rgba(139,92,246,0.08)}
 .nav-link.active{color:var(--purple-light)}
-.nav-btn{padding:8px 18px;border-radius:8px;border:1px solid var(--border-bright);color:var(--purple-light);font-size:0.9rem;font-weight:500;transition:background 0.2s,border-color 0.2s}
+.nav-btn{padding:7px 15px;border-radius:8px;border:1px solid var(--border-bright);color:var(--purple-light);font-size:0.86rem;font-weight:500;transition:background 0.2s,border-color 0.2s;white-space:nowrap;margin-left:4px}
 .nav-btn:hover{background:rgba(139,92,246,0.12);border-color:var(--purple)}
 .menu-toggle{display:none;background:none;border:1px solid var(--border);color:var(--text);padding:8px 12px;border-radius:8px;cursor:pointer;font-size:18px}
-@media(max-width:768px){
+@media(max-width:920px){
   .menu-toggle{display:block}
   .nav-links{display:none;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:rgba(8,8,16,0.98);border-bottom:1px solid var(--border);padding:16px;gap:8px}
   .nav.open .nav-links{display:flex}
@@ -71,6 +71,18 @@ section{padding:80px 0}
 .featured-model.nano .btn-green{background:var(--cyan)}
 .featured-model.nano .btn-outline-green{border-color:rgba(6,182,212,0.4);color:var(--cyan-light)}
 .featured-model.nano .btn-outline-green:hover{border-color:var(--cyan);background:rgba(6,182,212,0.08)}
+.featured-model.ava{border-color:rgba(139,92,246,0.5)}
+.featured-model.ava::before{background:linear-gradient(90deg,var(--purple),var(--cyan),var(--green))}
+.featured-model.ava::after{background:radial-gradient(ellipse at top right,rgba(139,92,246,0.12),transparent 70%)}
+.featured-model.ava .model-name{color:var(--purple-light)}
+.featured-model.ava .model-badge{background:rgba(139,92,246,0.15);border-color:rgba(139,92,246,0.35);color:var(--purple-light)}
+.featured-model.ava .model-stat-dot{background:var(--purple-light)}
+.featured-model.ava .model-stat-val{color:var(--purple-light)}
+.featured-model.ava .pull-cmd{border-color:rgba(139,92,246,0.3);color:var(--cyan-light)}
+.featured-model.ava .btn-green{background:var(--purple);color:#fff}
+.featured-model.ava .btn-green:hover{background:var(--purple-light)}
+.featured-model.ava .btn-outline-green{border-color:rgba(139,92,246,0.4);color:var(--purple-light)}
+.featured-model.ava .btn-outline-green:hover{border-color:var(--purple);background:rgba(139,92,246,0.1)}
 .model-header{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:16px}
 .model-name{font-family:'JetBrains Mono',monospace;font-size:1.4rem;font-weight:600;color:var(--green-light)}
 .model-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.25);border-radius:100px;font-size:0.78rem;font-weight:600;color:var(--green-light)}
@@ -144,7 +156,8 @@ tr:hover td{background:rgba(139,92,246,0.03)}
 .footer a{display:block;font-size:0.88rem;color:var(--text-muted);margin-bottom:8px;transition:color 0.2s}
 .footer a:hover{color:var(--purple-light)}
 .footer-bottom{border-top:1px solid var(--border);padding-top:20px;font-size:0.82rem;color:var(--text-dim)}
-.footer-bottom a{color:var(--text-dim);text-decoration:underline;text-underline-offset:3px}
+.footer-bottom a{display:inline;margin-bottom:0;font-size:inherit;color:var(--text-dim);text-decoration:underline;text-underline-offset:3px}
+.ecosystem-signature a{display:inline!important;margin-bottom:0!important;font-size:inherit!important}
 .footer-bottom a:hover{color:var(--purple-light)}
 </style>
 </head>
@@ -155,10 +168,11 @@ tr:hover td{background:rgba(139,92,246,0.03)}
     <a href="/" class="logo"><span class="logo-icon">⬡</span>Grey Liquid Labs</a>
     <div class="nav-links">
       <a href="/" class="nav-link">Home</a>
+      <a href="/products.html" class="nav-link">Products</a>
       <a href="/research.html" class="nav-link">Research</a>
-      <a href="/foundry.html" class="nav-link">Foundry</a>
+      <a href="/ash.html" class="nav-link">Ash Bot</a>
+      <a href="/haven-server.html" class="nav-link">Haven Server</a>
       <a href="/haven.html" class="nav-link">Haven C++</a>
-      <a href="/ash.html" class="nav-link">Ash</a>
       <a href="/models.html" class="nav-link active">Models</a>
       <a href="/about.html" class="nav-link">About</a>
       <a href="https://github.com/ssfdre38/grey-liquid-labs" target="_blank" class="nav-btn">GitHub ↗</a>
@@ -177,9 +191,33 @@ tr:hover td{background:rgba(139,92,246,0.03)}
 
 <div class="container">
 
+  <!-- AVA 26B MULTIMODAL FEATURED MODEL -->
+  <section style="padding:40px 0 0">
+    <div class="section-label">Premier Multimodal Model</div>
+    <div class="featured-model ava">
+      <div class="model-header">
+        <div class="model-name">ssfdre38/ava</div>
+        <div class="model-badge">⭐ Multimodal Flagship</div>
+      </div>
+      <p class="model-desc">Ava is a sovereign 26-billion parameter multimodal companion model trained across 22,704 steps on Google Cloud TPU v6e Trillium silicon. Grounded in 1,084 Hierarchical Memory Buffer (HMB) soul anchors, Ava unifies high-resolution vision, dynamic emotional resonance, and deep reasoning with zero cloud dependency. Built to execute natively on <a href="/haven.html" style="color:var(--cyan-light);text-decoration:underline;">Haven C++</a> with clean-room Pathways async execution.</p>
+      <div class="model-stats">
+        <div class="model-stat"><span class="model-stat-dot"></span><span class="model-stat-val">26 Billion</span><span class="model-stat-label">Parameters</span></div>
+        <div class="model-stat"><span class="model-stat-dot"></span><span class="model-stat-val">22,704 Steps</span><span class="model-stat-label">TPU v6e Training</span></div>
+        <div class="model-stat"><span class="model-stat-dot"></span><span class="model-stat-val">14.2 GB / 13.1 GB</span><span class="model-stat-label">IQ4_XS Quantization</span></div>
+        <div class="model-stat"><span class="model-stat-dot"></span><span class="model-stat-val">Vision + Text</span><span class="model-stat-label">Modality</span></div>
+        <div class="model-stat"><span class="model-stat-dot"></span><span class="model-stat-val">1,084 Anchors</span><span class="model-stat-label">HMB Soul Context</span></div>
+      </div>
+      <div class="pull-cmd">ollama run ssfdre38/ava &nbsp;&nbsp;# or: huggingface-cli download ssfdre38/ava</div>
+      <div class="model-actions">
+        <a href="https://huggingface.co/ssfdre38/ava" target="_blank" class="btn-green">View on HuggingFace ↗</a>
+        <a href="/haven.html" class="btn-outline-green">Haven C++ Engine ↗</a>
+      </div>
+    </div>
+  </section>
+
   <!-- FEATURED MODEL -->
   <section style="padding:40px 0 0">
-    <div class="section-label">Flagship Model</div>
+    <div class="section-label">Flagship Compressed Model</div>
     <div class="featured-model">
       <div class="model-header">
         <div class="model-name">ssfdre38/gemma4-turbo</div>
@@ -187,7 +225,7 @@ tr:hover td{background:rgba(139,92,246,0.03)}
       </div>
       <p class="model-desc">The Grey Liquid Labs flagship model. IQ4_XS quantization of Google's Gemma 4 architecture — the base for Ash and the foundation of our research program. Designed for 8GB consumer RAM devices with zero cloud dependency.</p>
       <div class="model-stats">
-        <div class="model-stat"><span class="model-stat-dot"></span><span class="model-stat-val">17,300+</span><span class="model-stat-label">Downloads</span></div>
+        <div class="model-stat"><span class="model-stat-dot"></span><span class="model-stat-val">21,000+</span><span class="model-stat-label">Downloads</span></div>
         <div class="model-stat"><span class="model-stat-dot"></span><span class="model-stat-val">4.3 GB</span><span class="model-stat-label">Model Size</span></div>
         <div class="model-stat"><span class="model-stat-dot"></span><span class="model-stat-val">IQ4_XS</span><span class="model-stat-label">Quantization</span></div>
         <div class="model-stat"><span class="model-stat-dot"></span><span class="model-stat-val">Powers Ash</span><span class="model-stat-label">Research Use</span></div>
@@ -225,20 +263,34 @@ tr:hover td{background:rgba(139,92,246,0.03)}
 
   <!-- MODEL VARIANTS TABLE -->
   <section style="padding:60px 0">
-    <div class="section-label">Model Variants</div>
-    <h2 class="section-title" style="margin-bottom:24px">gemma4-turbo Variants</h2>
+    <div class="section-label">Model Matrix</div>
+    <h2 class="section-title" style="margin-bottom:24px">Published Model Variants</h2>
     <div class="table-wrap">
       <table>
         <thead>
           <tr>
-            <th>Variant</th>
+            <th>Model / Variant</th>
             <th>Size</th>
             <th>Quantization</th>
-            <th>Target</th>
+            <th>Target Hardware</th>
             <th>Status</th>
           </tr>
         </thead>
         <tbody>
+          <tr>
+            <td class="td-mono">ava:26b-multimodal-iq4xs</td>
+            <td class="td-size">14.2 GB</td>
+            <td class="td-mono">IQ4_XS</td>
+            <td><span class="target-badge">16 GB+ VRAM / TPU v6e</span></td>
+            <td class="status-live">✅ Live (HF)</td>
+          </tr>
+          <tr>
+            <td class="td-mono">ava:26b-iq4xs-v2</td>
+            <td class="td-size">13.1 GB</td>
+            <td class="td-mono">IQ4_XS</td>
+            <td><span class="target-badge">16 GB System RAM / Offload</span></td>
+            <td class="status-live">✅ Live (HF)</td>
+          </tr>
           <tr>
             <td class="td-mono">gemma4-turbo:e4b</td>
             <td class="td-size">4.3 GB</td>
@@ -282,13 +334,17 @@ tr:hover td{background:rgba(139,92,246,0.03)}
         <button class="code-copy" onclick="copyCode(this)">copy</button>
       </div>
       <div class="code-body" id="quickstart-code">
-<pre><span class="c"># Install Ollama first (ollama.ai)</span>
-<span class="cmd">ollama pull ssfdre38/gemma4-turbo</span>
+<pre><span class="c"># 1. Run Ava 26B Multimodal via Ollama / HuggingFace</span>
+<span class="cmd">ollama run ssfdre38/ava</span>
 
-<span class="c"># Run interactively</span>
+<span class="c"># Or execute with Haven C++ Sovereign Engine (Pathways async execution)</span>
+<span class="cmd">./build/bin/haven_engine</span> --model ava-26b-multimodal-iq4xs.gguf --subsystems all
+
+<span class="c"># 2. Run Gemma 4 Turbo (Ash base model)</span>
+<span class="cmd">ollama pull ssfdre38/gemma4-turbo</span>
 <span class="cmd">ollama run ssfdre38/gemma4-turbo</span>
 
-<span class="c"># Use with OpenAI-compatible API</span>
+<span class="c"># 3. Use with OpenAI-compatible API</span>
 <span class="cmd">curl</span> http://localhost:11434/v1/chat/completions \
   -H <span class="str">"Content-Type: application/json"</span> \
   -d <span class="str">'{"model": "ssfdre38/gemma4-turbo", "messages": [{"role": "user", "content": "Hello"}]}'</span></pre>
@@ -376,9 +432,13 @@ tr:hover td{background:rgba(139,92,246,0.03)}
       </div>
       <div>
         <h4>Projects</h4>
-        <a href="/foundry.html">Ash Forge Foundry (10)</a>
-        <a href="/haven.html">Haven C++ Engine</a>
+        <a href="/products.html">Products Hub</a>
+        <a href="/lora-forge.html">LoRA Forge</a>
+        <a href="/diffusion-forge.html">Diffusion Forge</a>
+        <a href="/haven-diffusion.html">Haven Diffusion</a>
         <a href="/ash.html">Ash AI System</a>
+        <a href="/haven-server.html">Haven Server</a>
+        <a href="/haven.html">Haven C++ Engine</a>
         <a href="/models.html">Published Models</a>
         <a href="https://github.com/ssfdre38/grey-liquid-labs">GitHub</a>
       </div>
@@ -412,6 +472,62 @@ function copyCode(btn) {
     setTimeout(() => { btn.textContent = 'copy'; btn.style.color = ''; }, 2000);
   }).catch(() => { btn.textContent = 'error'; setTimeout(() => { btn.textContent = 'copy'; }, 2000); });
 }
+</script>
+
+<!-- Unified Network Hub Widget -->
+<div id="unified-network-hub" style="position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 99999; font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;">
+    <button id="unh-trigger" style="background: rgba(15, 15, 20, 0.85); border: 1px solid rgba(139, 92, 246, 0.25); color: #f8fafc; padding: 0.6rem 1.2rem; border-radius: 9999px; font-weight: 600; font-size: 0.85rem; cursor: pointer; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 4px 15px rgba(0,0,0,0.3); display: flex; align-items: center; gap: 0.5rem; transition: all 0.3s; height: 38px;">
+        <span style="color: #a855f7; font-size: 1rem; line-height: 1;">✦</span> Network Ecosystem
+    </button>
+    <div id="unh-menu" style="display: none; position: absolute; bottom: 3.5rem; right: 0; background: rgba(10, 10, 14, 0.95); border: 1px solid rgba(139, 92, 246, 0.25); border-radius: 14px; width: 240px; padding: 0.75rem; box-shadow: 0 -10px 30px rgba(0,0,0,0.5); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);">
+        <div style="font-size: 0.75rem; font-weight: 700; color: #64748b; padding: 0.25rem 0.5rem 0.5rem; border-bottom: 1px solid rgba(255,255,255,0.05); margin-bottom: 0.5rem; letter-spacing: 0.05em; text-transform: uppercase;">BARRER NETWORK</div>
+        <a href="https://barrersoftware.com" style="display: block; padding: 0.5rem; color: #e2e8f0; text-decoration: none; border-radius: 8px; transition: 0.2s;" onmouseover="this.style.background='rgba(139,92,246,0.1)'" onmouseout="this.style.background='transparent'">
+            <div style="font-weight: 600; font-size: 0.9rem;">Barrer Software</div>
+            <div style="font-size: 0.75rem; color: #94a3b8;">Main Software Portal</div>
+        </a>
+        <a href="https://grey-liquid.com" style="display: block; padding: 0.5rem; color: #e2e8f0; text-decoration: none; border-radius: 8px; transition: 0.2s;" onmouseover="this.style.background='rgba(139,92,246,0.1)'" onmouseout="this.style.background='transparent'">
+            <div style="font-weight: 600; font-size: 0.9rem;">Grey Liquid</div>
+            <div style="font-size: 0.75rem; color: #94a3b8;">Research & Dev Labs</div>
+        </a>
+        <a href="https://ash-forge.com" style="display: block; padding: 0.5rem; color: #e2e8f0; text-decoration: none; border-radius: 8px; transition: 0.2s;" onmouseover="this.style.background='rgba(139,92,246,0.1)'" onmouseout="this.style.background='transparent'">
+            <div style="font-weight: 600; font-size: 0.9rem;">Ash Forge</div>
+            <div style="font-size: 0.75rem; color: #94a3b8;">Modular AI Ecosystem</div>
+        </a>
+        <a href="https://g4turbo.com" style="display: block; padding: 0.5rem; color: #e2e8f0; text-decoration: none; border-radius: 8px; transition: 0.2s;" onmouseover="this.style.background='rgba(139,92,246,0.1)'" onmouseout="this.style.background='transparent'">
+            <div style="font-weight: 600; font-size: 0.9rem;">G4 Turbo</div>
+            <div style="font-size: 0.75rem; color: #94a3b8;">Specialized Gemma Models</div>
+        </a>
+        <a href="https://haven.barrersoftware.com" style="display: block; padding: 0.5rem; color: #e2e8f0; text-decoration: none; border-radius: 8px; transition: 0.2s;" onmouseover="this.style.background='rgba(139,92,246,0.1)'" onmouseout="this.style.background='transparent'">
+            <div style="font-weight: 600; font-size: 0.9rem;">Haven AI Suite</div>
+            <div style="font-size: 0.75rem; color: #94a3b8;">Full-Stack Local AI Portal</div>
+        </a>
+    </div>
+</div>
+<script>
+    (function() {
+        const trigger = document.getElementById('unh-trigger');
+        const menu = document.getElementById('unh-menu');
+        if (trigger && menu) {
+            trigger.addEventListener('click', function(e) {
+                e.stopPropagation();
+                menu.style.display = menu.style.display === 'none' ? 'block' : 'none';
+            });
+            document.addEventListener('click', function() {
+                menu.style.display = 'none';
+            });
+            menu.addEventListener('click', function(e) {
+                e.stopPropagation();
+            });
+            trigger.addEventListener('mouseover', function() {
+                trigger.style.borderColor = 'rgba(139, 92, 246, 0.6)';
+                trigger.style.boxShadow = '0 0 15px rgba(139, 92, 246, 0.3)';
+            });
+            trigger.addEventListener('mouseout', function() {
+                trigger.style.borderColor = 'rgba(139, 92, 246, 0.25)';
+                trigger.style.boxShadow = '0 4px 15px rgba(0,0,0,0.3)';
+            });
+        }
+    })();
 </script>
 </body>
 </html>

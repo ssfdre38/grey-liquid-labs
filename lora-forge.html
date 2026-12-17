@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LoRA Forge — Universal Diffusion LoRA Studio — Grey Liquid Labs</title>
+<meta name="description" content="LoRA Forge is a zero-NuGet .NET 10 universal diffusion LoRA studio for dataset auditing, WD14/VLM auto-captioning, image &amp; video LoRA training (Local CPU, CUDA, Cloud TPU), and embedded headless Web UI — exporting standard .safetensors compatible with ComfyUI, A1111/Forge, Diffusers, sd.cpp, Civitai, and Haven Diffusion.">
+<link rel="icon" type="image/svg+xml" href="assets/lora-forge.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#080810;--surface:#0d0d1a;--surface2:#12121f;
+  --border:rgba(139,92,246,0.15);--border-bright:rgba(139,92,246,0.35);
+  --purple:#8b5cf6;--purple-light:#a78bfa;
+  --cyan:#06b6d4;--cyan-light:#67e8f9;
+  --green:#10b981;--green-light:#6ee7b7;
+  --orange:#f59e0b;
+  --text:#e2e8f0;--text-muted:#94a3b8;--text-dim:#64748b;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;line-height:1.6;min-height:100vh}
+a{color:inherit;text-decoration:none}
+code{font-family:'JetBrains Mono',monospace;font-size:0.84em;background:rgba(139,92,246,0.1);border:1px solid rgba(139,92,246,0.2);padding:2px 6px;border-radius:5px;color:var(--cyan-light)}
+.container{max-width:1180px;margin:0 auto;padding:0 24px}
+
+/* HEADER */
+.header{position:sticky;top:0;z-index:100;background:rgba(8,8,16,0.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:15px 24px;max-width:1180px;margin:0 auto;position:relative;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-size:1.08rem;font-weight:700;color:var(--text);transition:opacity 0.2s;white-space:nowrap}
+.logo:hover{opacity:0.85}
+.logo-icon{color:var(--purple);font-size:1.35rem}
+.nav-links{display:flex;align-items:center;gap:4px}
+.nav-link{padding:7px 11px;border-radius:8px;font-size:0.86rem;font-weight:500;color:var(--text-muted);transition:color 0.2s,background 0.2s;white-space:nowrap}
+.nav-link:hover{color:var(--text);background:rgba(139,92,246,0.08)}
+.nav-link.active{color:var(--purple-light);background:rgba(139,92,246,0.1)}
+.nav-btn{padding:7px 15px;border-radius:8px;border:1px solid var(--border-bright);color:var(--purple-light);font-size:0.86rem;font-weight:500;transition:background 0.2s,border-color 0.2s;white-space:nowrap;margin-left:4px}
+.nav-btn:hover{background:rgba(139,92,246,0.12);border-color:var(--purple)}
+.menu-toggle{display:none;background:none;border:1px solid var(--border);color:var(--text);padding:8px 12px;border-radius:8px;cursor:pointer;font-size:18px}
+@media(max-width:920px){
+  .menu-toggle{display:block}
+  .nav-links{display:none;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:rgba(8,8,16,0.98);border-bottom:1px solid var(--border);padding:16px;gap:8px}
+  .nav.open .nav-links{display:flex}
+  .nav-links .nav-btn{text-align:center;margin-left:0}
+}
+
+/* HERO */
+.hero{padding:80px 24px 64px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:960px;height:560px;background:radial-gradient(ellipse at center,rgba(139,92,246,0.18) 0%,rgba(6,182,212,0.08) 45%,transparent 70%);pointer-events:none}
+.hero-icon-wrap{display:flex;justify-content:center;margin-bottom:20px}
+.hero-icon{width:88px;height:88px;filter:drop-shadow(0 8px 28px rgba(139,92,246,0.35))}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.35);border-radius:100px;padding:6px 16px;font-size:0.78rem;font-weight:700;color:var(--green-light);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:22px}
+.hero h1{font-size:clamp(2.6rem,7vw,4.3rem);font-weight:900;margin-bottom:18px;letter-spacing:-0.03em;line-height:1.08}
+.hero h1 .gradient{background:linear-gradient(135deg,var(--purple-light),var(--cyan-light),var(--green-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-desc{font-size:1.12rem;color:var(--text-muted);max-width:760px;margin:0 auto 34px;line-height:1.75}
+.hero-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:44px}
+.btn-primary{padding:14px 26px;background:var(--purple);color:#fff;border-radius:10px;font-weight:600;font-size:0.95rem;transition:background 0.2s,transform 0.2s;display:inline-block}
+.btn-primary:hover{background:var(--purple-light);transform:translateY(-1px)}
+.btn-cyan{padding:14px 26px;border:1px solid rgba(6,182,212,0.45);background:rgba(6,182,212,0.08);color:var(--cyan-light);border-radius:10px;font-weight:600;font-size:0.95rem;transition:border-color 0.2s,background 0.2s,transform 0.2s;display:inline-block}
+.btn-cyan:hover{border-color:var(--cyan);background:rgba(6,182,212,0.16);transform:translateY(-1px)}
+.btn-secondary{padding:14px 26px;border:1px solid var(--border-bright);color:var(--text);border-radius:10px;font-weight:600;font-size:0.95rem;transition:border-color 0.2s,background 0.2s,transform 0.2s;display:inline-block}
+.btn-secondary:hover{border-color:var(--purple);background:rgba(139,92,246,0.08);transform:translateY(-1px)}
+
+/* COMPATIBILITY STRIP */
+.compat-strip{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:0 auto 44px;max-width:920px}
+.compat-pill{padding:6px 14px;border-radius:8px;background:var(--surface);border:1px solid var(--border);font-size:0.82rem;font-weight:600;color:var(--text-muted)}
+.compat-pill.hi{border-color:rgba(6,182,212,0.35);color:var(--cyan-light)}
+
+/* HERO SHOWCASE SCREENSHOT */
+.showcase-wrap{max-width:1080px;margin:0 auto 44px}
+.showcase-tabs{display:flex;justify-content:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.shot-tab{padding:8px 18px;border-radius:999px;border:1px solid var(--border-bright);background:var(--surface);color:var(--text-muted);font-size:0.84rem;font-weight:600;cursor:pointer;transition:all 0.2s}
+.shot-tab:hover{color:var(--text);border-color:var(--purple)}
+.shot-tab.active{background:rgba(139,92,246,0.2);border-color:var(--purple);color:#fff}
+.showcase-frame{background:#070910;border:1px solid rgba(139,92,246,0.38);border-radius:16px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,0.6),0 0 40px rgba(139,92,246,0.14)}
+.showcase-frame img{display:block;width:100%;height:auto}
+.showcase-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:10px 18px;background:rgba(13,13,26,0.96);border-top:1px solid var(--border);font-family:'JetBrains Mono',monospace;font-size:0.76rem;color:var(--text-muted)}
+.showcase-bar a{color:var(--cyan-light)}
+.showcase-bar a:hover{text-decoration:underline}
+
+/* HERO STATS */
+.hero-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;max-width:1080px;margin:0 auto}
+.stat-box{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px 14px;text-align:center}
+.stat-box.accent{border-color:rgba(16,185,129,0.4);background:linear-gradient(180deg,rgba(16,185,129,0.07),var(--surface))}
+.stat-num{display:block;font-family:'JetBrains Mono',monospace;font-size:1.26rem;font-weight:800;color:var(--purple-light);margin-bottom:6px;white-space:nowrap}
+.stat-box.accent .stat-num{color:var(--green-light)}
+.stat-num.cyan{color:var(--cyan-light)}
+.stat-label{font-size:0.74rem;color:var(--text-dim);text-transform:uppercase;letter-spacing:0.06em;font-weight:600}
+
+/* SECTIONS */
+section{padding:72px 0}
+.section-band{background:var(--surface2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.section-label{font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--purple-light);margin-bottom:10px}
+.section-label.cyan{color:var(--cyan-light)}
+.section-label.green{color:var(--green-light)}
+.section-title{font-size:clamp(1.6rem,3.2vw,2.2rem);font-weight:800;margin-bottom:14px;letter-spacing:-0.02em}
+.section-desc{color:var(--text-muted);font-size:1rem;line-height:1.75;max-width:760px;margin-bottom:36px}
+
+/* CARDS */
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:20px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px;transition:border-color 0.2s,transform 0.2s;display:flex;flex-direction:column;gap:10px;min-width:0}
+.card:hover{border-color:var(--border-bright);transform:translateY(-2px)}
+.card-tag{font-family:'JetBrains Mono',monospace;font-size:0.74rem;font-weight:600;color:var(--cyan-light);text-transform:uppercase;letter-spacing:0.06em}
+.card h3{font-size:1.08rem;font-weight:700;color:var(--text)}
+.card p{font-size:0.9rem;color:var(--text-muted);line-height:1.65}
+
+/* TWO-COL & FEATURE BOX */
+.two-col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:stretch}
+@media(max-width:920px){.two-col{grid-template-columns:minmax(0,1fr)}}
+.feature-box{background:var(--surface);border:1px solid var(--border-bright);border-radius:16px;padding:30px;position:relative;overflow:hidden;margin-bottom:24px}
+.feature-box::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--purple),var(--cyan),var(--green))}
+
+/* BADGES */
+.badge-green{display:inline-block;padding:3px 10px;background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.3);border-radius:100px;font-size:0.74rem;font-weight:600;color:var(--green-light);white-space:nowrap}
+.badge-purple{display:inline-block;padding:3px 10px;background:rgba(139,92,246,0.12);border:1px solid rgba(139,92,246,0.3);border-radius:100px;font-size:0.74rem;font-weight:600;color:var(--purple-light);white-space:nowrap}
+.badge-cyan{display:inline-block;padding:3px 10px;background:rgba(6,182,212,0.12);border:1px solid rgba(6,182,212,0.3);border-radius:100px;font-size:0.74rem;font-weight:600;color:var(--cyan-light);white-space:nowrap}
+
+/* CODE BLOCKS */
+.code-section{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:22px}
+.code-header{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;background:var(--surface2);border-bottom:1px solid var(--border)}
+.code-lang{font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:var(--text-dim)}
+.code-copy{background:none;border:1px solid var(--border);color:var(--text-muted);padding:4px 12px;border-radius:6px;font-size:0.75rem;cursor:pointer;font-family:'JetBrains Mono',monospace;transition:border-color 0.2s,color 0.2s}
+.code-copy:hover{border-color:var(--border-bright);color:var(--text)}
+.code-body{padding:20px 22px;overflow-x:auto}
+.code-body pre{font-family:'JetBrains Mono',monospace;font-size:0.84rem;line-height:1.75;color:var(--text-muted)}
+.code-body .c{color:var(--text-dim)}
+.code-body .cmd{color:var(--green-light)}
+.code-body .str{color:var(--cyan-light)}
+
+/* LICENSE CARDS */
+.license-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:32px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.license-card.commercial{border-color:rgba(6,182,212,0.45);background:linear-gradient(160deg,rgba(6,182,212,0.08),rgba(139,92,246,0.06) 55%,var(--surface))}
+.license-card h3{font-size:1.3rem;font-weight:800}
+.license-list{list-style:none;display:flex;flex-direction:column;gap:10px;margin:8px 0 12px;flex:1}
+.license-list li{font-size:0.9rem;color:var(--text-muted);padding-left:18px;position:relative;line-height:1.55}
+.license-list li::before{content:'▸';position:absolute;left:0;color:var(--purple-light)}
+.license-card.commercial .license-list li::before{color:var(--cyan-light)}
+
+/* FOOTER */
+.footer{border-top:1px solid var(--border);padding:60px 0 30px;margin-top:60px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:48px}
+@media(max-width:900px){.footer-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.footer-grid{grid-template-columns:1fr}}
+.footer-logo{font-size:1.1rem;font-weight:700;color:var(--purple-light);margin-bottom:12px}
+.footer-desc{font-size:0.85rem;color:var(--text-dim);line-height:1.6}
+.footer h4{font-size:0.8rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-dim);margin-bottom:14px}
+.footer a{display:block;font-size:0.88rem;color:var(--text-muted);margin-bottom:8px;transition:color 0.2s}
+.footer a:hover{color:var(--purple-light)}
+.footer-bottom{border-top:1px solid var(--border);padding-top:20px;font-size:0.82rem;color:var(--text-dim)}
+.footer-bottom a{display:inline;margin-bottom:0;font-size:inherit;color:var(--text-dim);text-decoration:underline;text-underline-offset:3px}
+.ecosystem-signature a{display:inline!important;margin-bottom:0!important;font-size:inherit!important}
+.footer-bottom a:hover{color:var(--purple-light)}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <nav class="nav">
+    <a href="/" class="logo">
+      <span class="logo-icon">⬡</span>
+      Grey Liquid Labs
+    </a>
+    <div class="nav-links">
+      <a href="/" class="nav-link">Home</a>
+      <a href="/products.html" class="nav-link active">Products</a>
+      <a href="/research.html" class="nav-link">Research</a>
+      <a href="/haven.html" class="nav-link">Haven C++</a>
+      <a href="/models.html" class="nav-link">Models</a>
+      <a href="/ash.html" class="nav-link">Ash Bot</a>
+      <a href="/haven-server.html" class="nav-link">Haven Server</a>
+      <a href="/about.html" class="nav-link">About</a>
+      <a href="https://github.com/ash-forge/lora-forge" target="_blank" class="nav-btn">GitHub ↗</a>
+    </div>
+    <button class="menu-toggle" aria-label="Menu">☰</button>
+  </nav>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-icon-wrap">
+    <img src="assets/lora-forge.svg" alt="LoRA Forge Obsidian Hex Forge Icon" class="hero-icon" width="88" height="88">
+  </div>
+  <div class="hero-eyebrow" data-gh-version="ash-forge/lora-forge" data-gh-template="{ver} Live · Zero-NuGet .NET 10 · AGPLv3 | Commercial | Resell">Latest Release Live · Zero-NuGet .NET 10 · AGPLv3 | Commercial | Resell</div>
+  <h1>LoRA <span class="gradient">Forge</span></h1>
+  <p class="hero-desc">One unified native desktop studio, scriptable CLI, and embedded zero-npm Headless Web UI for building universal diffusion LoRAs — from raw messy folders to cleaned captions, live checkpoint previews, and standard <code>.safetensors</code> adapters that work everywhere.</p>
+
+  <div class="hero-actions">
+    <a href="https://github.com/ash-forge/lora-forge/releases/latest" data-gh-link="ash-forge/lora-forge" data-gh-asset="setup-exe" data-gh-template="⬇ Windows Installer ({ver}{size})" class="btn-primary">⬇ Windows Installer (Latest)</a>
+    <a href="https://github.com/ash-forge/lora-forge/releases/latest" target="_blank" data-gh-link="ash-forge/lora-forge" data-gh-asset="release" data-gh-template="Release Notes ({ver}) ↗" class="btn-cyan">All Releases &amp; SHA-256 ↗</a>
+    <a href="#install" class="btn-secondary">Linux / Headless Server →</a>
+    <a href="#licensing" class="btn-secondary">Licensing →</a>
+  </div>
+
+  <div class="compat-strip">
+    <span class="compat-pill hi">Exports Universal .safetensors for:</span>
+    <span class="compat-pill">ComfyUI</span>
+    <span class="compat-pill">Automatic1111</span>
+    <span class="compat-pill">WebUI Forge</span>
+    <span class="compat-pill">InvokeAI</span>
+    <span class="compat-pill">Diffusers</span>
+    <span class="compat-pill">stable-diffusion.cpp</span>
+    <span class="compat-pill">Civitai</span>
+    <a href="/haven-diffusion.html" class="compat-pill hi">Haven Diffusion →</a>
+  </div>
+
+  <div class="showcase-wrap">
+    <div class="showcase-tabs">
+      <button type="button" class="shot-tab active" onclick="switchShot('desktop', this)">Windows Native Studio (.NET 10 WPF)</button>
+      <button type="button" class="shot-tab" onclick="switchShot('webui', this)">Embedded Headless Web Studio (Browser / VPN)</button>
+    </div>
+    <div class="showcase-frame">
+      <img id="lfShotImg" src="assets/lora-forge-desktop.png" alt="LoRA Forge Live Desktop Studio UI" loading="eager">
+      <div class="showcase-bar">
+        <span id="lfShotCap" data-gh-version="ash-forge/lora-forge" data-gh-template="LIVE CAPTURE · LoraForge.exe {ver} — Native Dark Obsidian WPF Studio (Zero NuGet)">LIVE CAPTURE · LoraForge.exe — Native Dark Obsidian WPF Studio (Zero NuGet)</span>
+        <a id="lfShotLink" href="assets/lora-forge-desktop.png" target="_blank">Open full-res PNG ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat-box accent"><span class="stat-num">6 Stages</span><span class="stat-label">Unified End-to-End Studio</span></div>
+    <div class="stat-box"><span class="stat-num cyan">7 Models</span><span class="stat-label">SD1.5 · SDXL · Pony · FLUX · Wan · LTX</span></div>
+    <div class="stat-box"><span class="stat-num">CPU / GPU / TPU</span><span class="stat-label">Local + CUDA + Cloud TPU v6e</span></div>
+    <div class="stat-box"><span class="stat-num cyan">Zero Admin</span><span class="stat-label">LAN / VPN IP &amp; Custom Port</span></div>
+    <div class="stat-box"><span class="stat-num">37 / 37</span><span class="stat-label">Automated CI Verification</span></div>
+  </div>
+</section>
+
+<!-- 6-STAGE PIPELINE -->
+<section class="section-band" id="pipeline">
+  <div class="container">
+    <div class="section-label">Unified 6-Stage Workbench</div>
+    <h2 class="section-title">Everything Needed to Forge a Clean LoRA — In One App</h2>
+    <p class="section-desc">Stop juggling five fragile Python utilities. Every stage shares one clean dark UI (in the native Windows WPF app and the embedded browser Web Studio) and hands off automatically to the next.</p>
+
+    <div class="cards-grid">
+      <div class="card">
+        <span class="card-tag">Stage 1 · Audit &amp; Dedupe</span>
+        <h3>Span-Based Binary Scanner &amp; Perceptual dHash</h3>
+        <p>Multi-threaded binary header inspector checks PNG/APNG, JPEG (with EXIF rotation), WebP, and BMP headers, filters corrupt/animated files, runs SHA-256 exact deduplication and 64-bit perceptual dHash near-duplicate removal (preserving the sharpest resolution), and previews 64px aspect buckets with inline caption editing.</p>
+      </div>
+      <div class="card">
+        <span class="card-tag">Stage 2 · Stage &amp; Auto-Caption</span>
+        <h3>Zero-Copy Hardlinks, Local WD14 v3 &amp; VLM</h3>
+        <p>Stages Kohya repeat folders or flat <code>imagefolder</code> + <code>metadata.jsonl</code> datasets non-destructively via OS hardlinks. Built-in <strong>Local WD14 Tagger v3 ONNX</strong> (SwinV2 / ViT / ConvNeXt / EVA02) delivers fast CPU/GPU Danbooru tags with zero refusals, alongside Ollama &amp; OpenAI Vision LLM support with refusal guard and 1-image test previews.</p>
+      </div>
+      <div class="card">
+        <span class="card-tag">Stage 3 · Tag Hygiene</span>
+        <h3>Caption Analytics &amp; Bulk Tag Curator</h3>
+        <p>Computes dataset-wide tag coverage histograms, highlights common scraping noise (<code>watermark</code>, <code>signature</code>, <code>lowres</code>, etc.), and performs dry-run/apply bulk trigger prepending, tag stripping, find/replace, underscore normalization, and automatic <code>metadata.jsonl</code> sync.</p>
+      </div>
+      <div class="card">
+        <span class="card-tag">Stage 4 · Train Anywhere</span>
+        <h3>Local CPU/GPU, CUDA &amp; Multi-Chip Cloud TPU</h3>
+        <p>Includes zero-GPU Local CPU baseline training (two-phase disk latent caching, Min-SNR-γ 5.0, noise offset, 10% CFG dropout, atomic auto-resume, graceful Stop &amp; Save, and <strong>fixed-seed live checkpoint sample previews</strong>), plus ready-to-run CUDA <code>sd-scripts</code> / <code>musubi-tuner</code> and multi-chip <code>torch_xla</code> TPU v5e/v6e job bundles.</p>
+      </div>
+      <div class="card">
+        <span class="card-tag">Stage 5 · Inspect &amp; Convert</span>
+        <h3>SafeTensors Audit &amp; PEFT → Standard LoRA</h3>
+        <p>Reads rank, alpha, architecture, triggers, and tags directly from binary headers; flags raw Hugging Face PEFT <code>base_model.model.*</code> mismatches and fixes them in milliseconds with a zero-RAM streaming binary converter (<code>lora-forge convert</code>). Copy directly to any LoRA folder or smoke-test live on an optional <code>sd-server</code> / Haven bridge.</p>
+      </div>
+      <div class="card">
+        <span class="card-tag">Stage 6 · Motion &amp; Video</span>
+        <h3>Video LoRA Studio (Wan 2.1 / Wan 2.2 / LTX-2)</h3>
+        <p>Dedicated video clip scanner (MP4, WebM, MOV, MKV, GIF, APNG, animated WebP), 16px VAE-aligned <code>ffmpeg</code> H.264/FPS/frame-count staging with audio stripping (<code>dataset_video.toml</code> + <code>metadata.jsonl</code>), and multi-keyframe WD14 consensus / VLM video auto-captioning.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HEADLESS WEB UI & VPN NETWORKING -->
+<section id="headless">
+  <div class="container">
+    <div class="section-label cyan">Desktop + Headless Server Architecture</div>
+    <h2 class="section-title">Embedded Web Studio &amp; Zero-Admin LAN / VPN Binding</h2>
+    <p class="section-desc">Running on a headless Linux GPU rig, a Cloud TPU VM, or a Windows workstation over NetBird / Tailscale / WireGuard? The complete 6-stage browser studio is embedded directly inside the <code>lora-forge</code> binary — zero Node.js, zero npm, zero reverse-proxy boilerplate.</p>
+
+    <div class="two-col">
+      <div class="feature-box" style="margin-bottom:0">
+        <span class="badge-purple" style="margin-bottom:14px">Zero-Admin TcpListener HTTP/1.1 + SSE</span>
+        <h3 style="font-size:1.25rem;font-weight:800;margin-bottom:10px">Custom IP, Custom Port &amp; Persistent <code>server.json</code></h3>
+        <p style="color:var(--text-muted);font-size:0.93rem;line-height:1.7;margin-bottom:16px">Bind directly to <code>127.0.0.1</code>, a specific LAN or VPN mesh IP (auto-detects NetBird / Tailscale / WireGuard <code>100.64.0.0/10</code> interfaces via <code>--list-ips</code>), or <code>0.0.0.0</code> on any free TCP port — with <strong>zero Windows Administrator / <code>netsh urlacl</code> prompts</strong>.</p>
+        <p style="color:var(--text-muted);font-size:0.93rem;line-height:1.7">Non-loopback bindings strictly enforce constant-time Bearer token authentication (with 1-click CSPRNG key generation right inside the desktop app's <strong>Web UI Server</strong> modal), strict CSP + <code>X-Frame-Options: DENY</code>, live SSE log streams, and live checkpoint preview image streaming.</p>
+      </div>
+
+      <div class="feature-box" style="margin-bottom:0">
+        <span class="badge-green" style="margin-bottom:14px">Built for Real Humans</span>
+        <h3 style="font-size:1.25rem;font-weight:800;margin-bottom:10px">Zero System Pollution &amp; Clear Guardrails</h3>
+        <p style="color:var(--text-muted);font-size:0.93rem;line-height:1.7;margin-bottom:16px">The Windows installer wizard and 1-line Linux/PowerShell installers let you configure your custom IP, port, and Bearer API key right during setup (preserving existing configs on upgrades). All optional PyTorch/ONNX runtimes live inside sealed private venvs under <code>%LOCALAPPDATA%\LoraForge</code> — never touching your system Python.</p>
+        <p style="color:var(--text-muted);font-size:0.93rem;line-height:1.7">Clear human-readable diagnostics catch occupied ports, missing interfaces, and incompatible tensor prefixes immediately — no cryptic stack traces.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INSTALL & QUICKSTART -->
+<section class="section-band" id="install">
+  <div class="container">
+    <div class="section-label green">Install in Seconds</div>
+    <h2 class="section-title">Windows Desktop, PowerShell &amp; Linux Headless Server</h2>
+    <p class="section-desc">Self-contained binaries require zero <code>.NET</code> SDK installation. Every release publishes SHA-256 checksums and verifiable GitHub Sigstore Build Provenance Attestations.</p>
+
+    <div style="background:rgba(15,20,34,0.88);border:1px solid rgba(139,92,246,0.32);border-radius:14px;padding:18px 20px;margin-bottom:22px">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:14px">
+        <strong style="font-size:0.95rem;color:#f8fafc" data-gh-version="ash-forge/lora-forge" data-gh-template="Latest Official GitHub Release — {ver} ({date})">Latest Official GitHub Release — Auto-Synced</strong>
+        <a href="https://github.com/ash-forge/lora-forge/releases/latest" target="_blank" data-gh-link="ash-forge/lora-forge" data-gh-asset="release" style="font-size:0.82rem;color:#22d3ee;text-decoration:none;font-weight:600">View Changelog on GitHub ↗</a>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px">
+        <a href="https://github.com/ash-forge/lora-forge/releases/latest" data-gh-link="ash-forge/lora-forge" data-gh-asset="setup-exe" data-gh-template="⬇ Windows Installer .exe ({ver}{size})" class="btn-primary" style="padding:10px 16px;font-size:0.86rem">⬇ Windows Installer (.exe)</a>
+        <a href="https://github.com/ash-forge/lora-forge/releases/latest" data-gh-link="ash-forge/lora-forge" data-gh-asset="win-zip" data-gh-template="⬇ Portable Windows .zip ({ver}{size})" class="btn-cyan" style="padding:10px 16px;font-size:0.86rem">⬇ Portable Windows (.zip)</a>
+        <a href="https://github.com/ash-forge/lora-forge/releases/latest" data-gh-link="ash-forge/lora-forge" data-gh-asset="linux-tar" data-gh-template="⬇ Linux x64 .tar.gz ({ver}{size})" class="btn-secondary" style="padding:10px 16px;font-size:0.86rem">⬇ Linux x64 (.tar.gz)</a>
+        <a href="https://github.com/ash-forge/lora-forge/releases/latest" target="_blank" data-gh-link="ash-forge/lora-forge" data-gh-asset="sha256" data-gh-template="SHA256SUMS.txt ({ver}) ↗" class="btn-secondary" style="padding:10px 16px;font-size:0.86rem">SHA256SUMS.txt ↗</a>
+      </div>
+    </div>
+
+    <div class="code-section">
+      <div class="code-header">
+        <span class="code-lang" data-gh-version="ash-forge/lora-forge" data-gh-asset="setup-exe" data-gh-template="powershell — Windows 1-line installer (or download {file} above)">powershell — Windows 1-line installer (always pulls latest GitHub release)</span>
+        <button class="code-copy" onclick="copyCode(this)">copy</button>
+      </div>
+      <div class="code-body">
+<pre><span class="c"># Standard Windows install (WPF Desktop Studio + CLI + Headless Web UI + PATH + Start Menu)</span>
+<span class="cmd">irm</span> https://raw.githubusercontent.com/ash-forge/lora-forge/main/scripts/install.ps1 | <span class="cmd">iex</span>
+
+<span class="c"># Discover local / LAN / VPN IPs and launch the embedded Web Studio</span>
+<span class="cmd">lora-forge</span> serve --list-ips
+<span class="cmd">lora-forge</span> serve --host <span class="str">100.64.0.10</span> --port <span class="str">8865</span> --api-key <span class="str">"my-secret-token"</span> --save-config</pre>
+      </div>
+    </div>
+
+    <div class="code-section">
+      <div class="code-header">
+        <span class="code-lang">bash — Linux x64 CLI + Headless Web UI + optional systemd user daemon</span>
+        <button class="code-copy" onclick="copyCode(this)">copy</button>
+      </div>
+      <div class="code-body">
+<pre><span class="c"># Install lora-forge CLI &amp; embedded Headless Web UI (verifies SHA-256 automatically)</span>
+<span class="cmd">curl</span> -fsSL https://raw.githubusercontent.com/ash-forge/lora-forge/main/scripts/install.sh | <span class="cmd">bash</span>
+
+<span class="c"># Or install AND start a persistent systemd service bound to a custom VPN/LAN IP &amp; port:</span>
+<span class="cmd">curl</span> -fsSL https://raw.githubusercontent.com/ash-forge/lora-forge/main/scripts/install.sh | <span class="cmd">bash</span> -s -- \
+  --systemd --host <span class="str">100.64.0.10</span> --port <span class="str">8865</span> --api-key <span class="str">"my-secret-token"</span>
+
+<span class="c"># Or keep localhost (127.0.0.1:7865) and forward over SSH:</span>
+<span class="cmd">ssh</span> -L 7865:127.0.0.1:7865 user@your-gpu-server</pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LICENSING -->
+<section id="licensing">
+  <div class="container">
+    <div class="section-label">Multi-Licensed Software</div>
+    <h2 class="section-title">Free &amp; Open Source for Creators. Commercial Ready for Teams.</h2>
+    <p class="section-desc">LoRA Forge is multi-licensed under <strong>GNU AGPLv3</strong>, the <strong>LoRA Forge Commercial License</strong>, and the <strong>Resell / OEM License</strong>. <strong>100% of your trained LoRA <code>.safetensors</code> weights, cleaned captions, and datasets remain exclusively yours</strong> with zero copyleft encumbrance.</p>
+
+    <div class="two-col">
+      <div class="license-card">
+        <span class="badge-purple" style="align-self:flex-start">Free &amp; Open Source</span>
+        <h3>GNU AGPLv3</h3>
+        <ul class="license-list">
+          <li>Free for personal workstations, artists, academic researchers, and open-source projects.</li>
+          <li>Full access to the <code>.NET 10</code> source code, embedded Web Studio, installers, and 37-test verification suite.</li>
+          <li>Your trained LoRA weights, datasets, and captions are 100% yours to use or sell freely.</li>
+        </ul>
+        <a href="https://github.com/ash-forge/lora-forge/blob/main/LICENSE" target="_blank" class="btn-secondary" style="text-align:center">Read AGPLv3 License ↗</a>
+      </div>
+
+      <div class="license-card commercial">
+        <span class="badge-cyan" style="align-self:flex-start">SaaS · Enterprise · OEM</span>
+        <h3>Commercial &amp; Resell Licenses</h3>
+        <ul class="license-list">
+          <li>Required for proprietary hosted LoRA-training SaaS APIs without AGPLv3 Section 13 source disclosure.</li>
+          <li>Embed <code>LoraForge.Core</code> / <code>LoraForge.App</code> in commercial tools, AI agent marketplaces, or white-label OEM workstation bundles.</li>
+          <li>Direct engineering support, custom architecture presets, and commercial distribution rights from Barrer Software.</li>
+        </ul>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a href="mailto:ssfdre38@gmail.com?subject=LoRA%20Forge%20Commercial%20License%20Inquiry" class="btn-primary" style="flex:1;text-align:center">Request Commercial License →</a>
+          <a href="https://github.com/ash-forge/lora-forge/blob/main/COMMERCIAL_LICENSE.md" target="_blank" class="btn-cyan" style="text-align:center">Details ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">⬡ Grey Liquid Labs</div>
+        <p class="footer-desc">Independent AI research laboratory and native studio engineering — exploring model compression, AI autonomy, bare-metal inference, and accessible model creation.</p>
+      </div>
+      <div>
+        <h4>Products</h4>
+        <a href="/products.html">All Products</a>
+        <a href="/lora-forge.html">LoRA Forge</a>
+        <a href="/diffusion-forge.html">Diffusion Forge</a>
+        <a href="/haven-diffusion.html">Haven Diffusion</a>
+        <a href="/haven.html">Haven C++ Engine</a>
+      </div>
+      <div>
+        <h4>Research &amp; Projects</h4>
+        <a href="/research.html">All Papers</a>
+        <a href="/models.html">Published Models</a>
+        <a href="/ash.html">Ash AI System</a>
+        <a href="/haven-server.html">Haven Server</a>
+      </div>
+      <div>
+        <h4>Connect</h4>
+        <a href="https://github.com/ash-forge/lora-forge" target="_blank">lora-forge GitHub</a>
+        <a href="https://github.com/ash-forge/lora-forge/releases" target="_blank">Releases</a>
+        <a href="https://ko-fi.com/ssfdre38" target="_blank">Support Research ♥</a>
+        <a href="mailto:ssfdre38@gmail.com">Commercial Licensing</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Daniel Elliott / Barrer Software &amp; Grey Liquid Labs | LoRA Forge Multi-Licensed under <a href="https://github.com/ash-forge/lora-forge/blob/main/LICENSE" target="_blank">AGPLv3</a>, <a href="https://github.com/ash-forge/lora-forge/blob/main/COMMERCIAL_LICENSE.md" target="_blank">Commercial</a> &amp; <a href="https://github.com/ash-forge/lora-forge/blob/main/RESELL_COMMERCIAL_LICENSE.md" target="_blank">Resell</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+const btn = document.querySelector('.menu-toggle');
+const nav = document.querySelector('.nav');
+btn.addEventListener('click', () => { nav.classList.toggle('open'); btn.textContent = nav.classList.contains('open') ? '✕' : '☰'; });
+document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => { nav.classList.remove('open'); btn.textContent = '☰'; }));
+function copyCode(el) {
+  const text = el.closest('.code-section').querySelector('pre').innerText;
+  navigator.clipboard.writeText(text).then(() => { el.textContent = 'copied!'; setTimeout(() => { el.textContent = 'copy'; }, 1800); });
+}
+let lfShotMode = 'desktop';
+function lfTag() {
+  const rel = window.GLL_RELEASES && window.GLL_RELEASES['ash-forge/lora-forge'];
+  return (rel && rel.tag) ? (' ' + rel.tag) : '';
+}
+function switchShot(mode, el) {
+  lfShotMode = mode;
+  document.querySelectorAll('.shot-tab').forEach(b => b.classList.remove('active'));
+  if (el) el.classList.add('active');
+  const img = document.getElementById('lfShotImg');
+  const cap = document.getElementById('lfShotCap');
+  const link = document.getElementById('lfShotLink');
+  const ver = lfTag();
+  if (mode === 'webui') {
+    img.src = 'assets/lora-forge-webui.png';
+    img.alt = 'LoRA Forge' + ver + ' Embedded Headless Web Studio UI';
+    cap.textContent = 'LIVE CAPTURE · lora-forge serve' + ver + ' — Embedded Zero-NPM Headless Web Studio';
+    link.href = 'assets/lora-forge-webui.png';
+  } else {
+    img.src = 'assets/lora-forge-desktop.png';
+    img.alt = 'LoRA Forge' + ver + ' Live Desktop Studio UI';
+    cap.textContent = 'LIVE CAPTURE · LoraForge.exe' + ver + ' — Native Dark Obsidian WPF Studio (Zero NuGet)';
+    link.href = 'assets/lora-forge-desktop.png';
+  }
+}
+document.addEventListener('gll:release-loaded', (ev) => {
+  if (ev.detail && ev.detail.repo === 'ash-forge/lora-forge') {
+    switchShot(lfShotMode, document.querySelector('.shot-tab.active'));
+  }
+});
+</script>
+<script src="/assets/release-sync.js" defer></script>
+
+<!-- Unified Network Hub Widget -->
+<div id="unified-network-hub" style="position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 99999; font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;">
+    <button id="unh-trigger" style="background: rgba(15, 15, 20, 0.85); border: 1px solid rgba(139, 92, 246, 0.25); color: #f8fafc; padding: 0.6rem 1.2rem; border-radius: 9999px; font-weight: 600; font-size: 0.85rem; cursor: pointer; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 4px 15px rgba(0,0,0,0.3); display: flex; align-items: center; gap: 0.5rem; transition: all 0.3s; height: 38px;">
+        <span style="color: #a855f7; font-size: 1rem; line-height: 1;">✦</span> Network Ecosystem
+    </button>
+    <div id="unh-menu" style="display: none; position: absolute; bottom: 3.5rem; right: 0; background: rgba(10, 10, 14, 0.95); border: 1px solid rgba(139, 92, 246, 0.25); border-radius: 14px; width: 240px; padding: 0.75rem; box-shadow: 0 -10px 30px rgba(0,0,0,0.5); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);">
+        <div style="font-size: 0.75rem; font-weight: 700; color: #64748b; padding: 0.25rem 0.5rem 0.5rem; border-bottom: 1px solid rgba(255,255,255,0.05); margin-bottom: 0.5rem; letter-spacing: 0.05em; text-transform: uppercase;">BARRER NETWORK</div>
+        <a href="https://barrersoftware.com" style="display: block; padding: 0.5rem; color: #e2e8f0; text-decoration: none; border-radius: 8px; transition: 0.2s;" onmouseover="this.style.background='rgba(139,92,246,0.1)'" onmouseout="this.style.background='transparent'"><div style="font-weight: 600; font-size: 0.9rem;">Barrer Software</div><div style="font-size: 0.75rem; color: #94a3b8;">Main Software Portal</div></a>
+        <a href="https://grey-liquid.com" style="display: block; padding: 0.5rem; color: #e2e8f0; text-decoration: none; border-radius: 8px; transition: 0.2s;" onmouseover="this.style.background='rgba(139,92,246,0.1)'" onmouseout="this.style.background='transparent'"><div style="font-weight: 600; font-size: 0.9rem;">Grey Liquid</div><div style="font-size: 0.75rem; color: #94a3b8;">Research &amp; Dev Labs</div></a>
+        <a href="https://ash-forge.com" style="display: block; padding: 0.5rem; color: #e2e8f0; text-decoration: none; border-radius: 8px; transition: 0.2s;" onmouseover="this.style.background='rgba(139,92,246,0.1)'" onmouseout="this.style.background='transparent'"><div style="font-weight: 600; font-size: 0.9rem;">Ash Forge</div><div style="font-size: 0.75rem; color: #94a3b8;">Modular AI Ecosystem</div></a>
+        <a href="https://g4turbo.com" style="display: block; padding: 0.5rem; color: #e2e8f0; text-decoration: none; border-radius: 8px; transition: 0.2s;" onmouseover="this.style.background='rgba(139,92,246,0.1)'" onmouseout="this.style.background='transparent'"><div style="font-weight: 600; font-size: 0.9rem;">G4 Turbo</div><div style="font-size: 0.75rem; color: #94a3b8;">Specialized Gemma Models</div></a>
+        <a href="https://haven.barrersoftware.com" style="display: block; padding: 0.5rem; color: #e2e8f0; text-decoration: none; border-radius: 8px; transition: 0.2s;" onmouseover="this.style.background='rgba(139,92,246,0.1)'" onmouseout="this.style.background='transparent'"><div style="font-weight: 600; font-size: 0.9rem;">Haven AI Suite</div><div style="font-size: 0.75rem; color: #94a3b8;">Full-Stack Local AI Portal</div></a>
+    </div>
+</div>
+<script>
+(function() {
+  const sig = document.createElement('div');
+  sig.className = 'ecosystem-signature';
+  sig.style.textAlign = 'center';
+  sig.style.fontSize = '0.8rem';
+  sig.style.color = 'rgba(148, 163, 184, 0.6)';
+  sig.style.marginTop = '1rem';
+  sig.style.letterSpacing = '0.05em';
+  sig.innerHTML = '✦ Part of the <a href="https://barrersoftware.com" style="color: #a855f7; text-decoration: none; font-weight: 600;">Barrer Software Ecosystem</a> | <a href="https://ko-fi.com/ssfdre38" target="_blank" style="color: #ff5e5b; text-decoration: none; font-weight: 600;">☕ Support on Ko-fi</a>';
+  const footer = document.querySelector('footer');
+  if (footer) footer.appendChild(sig);
+  const trigger = document.getElementById('unh-trigger');
+  const menu = document.getElementById('unh-menu');
+  trigger.addEventListener('click', function(e) { e.stopPropagation(); menu.style.display = menu.style.display === 'none' ? 'block' : 'none'; });
+  document.addEventListener('click', function() { menu.style.display = 'none'; });
+  menu.addEventListener('click', function(e) { e.stopPropagation(); });
+})();
+</script>
+</body>
+</html>

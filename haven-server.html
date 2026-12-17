@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Haven Server CS &amp; Haven AI Studio (Android) — Grey Liquid Labs</title>
+<meta name="description" content="Haven Server CS v2.1.3 is a hardened C# .NET 10 full-stack AI control plane uniting haven-cpp, haven-diffusion, Antigravity CLI, Compute Grid v2, Multi-Provider Mesh VPN, Dual-Mode WhatsApp, Local Voice, Hybrid RAG, and SHA-256 OTA — paired with Haven AI Studio for Android v1.2.0.">
+<link rel="canonical" href="https://grey-liquid.com/haven-server.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#080810;--surface:#0d0d1a;--surface2:#12121f;
+  --border:rgba(139,92,246,0.15);--border-bright:rgba(139,92,246,0.35);
+  --purple:#8b5cf6;--purple-light:#a78bfa;
+  --cyan:#06b6d4;--cyan-light:#67e8f9;
+  --green:#10b981;--green-light:#6ee7b7;
+  --orange:#f59e0b;
+  --text:#e2e8f0;--text-muted:#94a3b8;--text-dim:#64748b;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;line-height:1.6;min-height:100vh}
+a{color:inherit;text-decoration:none}
+.container{max-width:1100px;margin:0 auto;padding:0 24px}
+
+/* HEADER */
+.header{position:sticky;top:0;z-index:100;background:rgba(8,8,16,0.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;max-width:1100px;margin:0 auto;position:relative}
+.logo{display:flex;align-items:center;gap:10px;font-size:1.1rem;font-weight:700;color:var(--text);transition:opacity 0.2s}
+.logo:hover{opacity:0.85}
+.logo-icon{color:var(--purple);font-size:1.4rem}
+.nav-links{display:flex;align-items:center;gap:4px}
+.nav-link{padding:7px 11px;border-radius:8px;font-size:0.86rem;font-weight:500;color:var(--text-muted);transition:color 0.2s,background 0.2s;white-space:nowrap}
+.nav-link:hover{color:var(--text);background:rgba(139,92,246,0.08)}
+.nav-link.active{color:var(--purple-light)}
+.nav-btn{padding:7px 15px;border-radius:8px;border:1px solid var(--border-bright);color:var(--purple-light);font-size:0.86rem;font-weight:500;transition:background 0.2s,border-color 0.2s;white-space:nowrap;margin-left:4px}
+.nav-btn:hover{background:rgba(139,92,246,0.12);border-color:var(--purple)}
+.menu-toggle{display:none;background:none;border:1px solid var(--border);color:var(--text);padding:8px 12px;border-radius:8px;cursor:pointer;font-size:18px}
+@media(max-width:920px){
+  .menu-toggle{display:block}
+  .nav-links{display:none;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:rgba(8,8,16,0.98);border-bottom:1px solid var(--border);padding:16px;gap:8px}
+  .nav.open .nav-links{display:flex}
+  .nav-links .nav-btn{text-align:center}
+}
+
+/* HERO */
+.hero{padding:90px 24px 64px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:820px;height:520px;background:radial-gradient(ellipse at center,rgba(139,92,246,0.13) 0%,rgba(6,182,212,0.06) 50%,transparent 70%);pointer-events:none}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(139,92,246,0.1);border:1px solid var(--border-bright);border-radius:100px;padding:6px 16px;font-size:0.8rem;font-weight:600;color:var(--purple-light);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:24px}
+.hero h1{font-size:clamp(2.4rem,6vw,4.25rem);font-weight:900;margin-bottom:20px;letter-spacing:-0.03em;line-height:1.08}
+.hero h1 .gradient{background:linear-gradient(135deg,var(--purple-light),var(--cyan-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-desc{font-size:1.08rem;color:var(--text-muted);max-width:720px;margin:0 auto;line-height:1.7}
+
+/* SECTIONS */
+section{padding:72px 0}
+.section-label{font-size:0.78rem;font-weight:600;text-transform:uppercase;letter-spacing:0.1em;color:var(--purple);margin-bottom:10px}
+.section-title{font-size:clamp(1.5rem,3vw,2rem);font-weight:800;margin-bottom:16px;letter-spacing:-0.02em}
+
+/* SPEC CARD */
+.spec-card{background:var(--surface);border:1px solid var(--border-bright);border-radius:16px;padding:36px;position:relative;overflow:hidden}
+.spec-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--purple),var(--cyan))}
+.spec-grid{display:grid;grid-template-columns:1fr 1fr;gap:0}
+@media(max-width:720px){.spec-grid{grid-template-columns:1fr}.spec-right{padding-left:0!important;border-left:none!important;margin-top:8px}}
+.spec-title{font-size:1.3rem;font-weight:800;margin-bottom:6px}
+.spec-sub{color:var(--text-muted);font-size:0.9rem;margin-bottom:24px}
+.spec-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);font-size:0.87rem}
+.spec-row:last-child{border-bottom:none}
+.spec-key{color:var(--text-muted);font-weight:500}
+.spec-val{font-family:'JetBrains Mono',monospace;font-size:0.8rem;color:var(--cyan-light);text-align:right}
+
+/* DIFFERENTIATORS */
+.diff-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.diff-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:28px;transition:border-color 0.2s,transform 0.2s}
+.diff-card:hover{border-color:var(--border-bright);transform:translateY(-2px)}
+.diff-icon{font-size:1.9rem;margin-bottom:14px}
+.diff-card h3{font-size:1.05rem;font-weight:700;margin-bottom:10px}
+.diff-card p{font-size:0.9rem;color:var(--text-muted);line-height:1.65}
+
+/* PHILOSOPHY / CTA */
+.philosophy-card{background:linear-gradient(135deg,rgba(139,92,246,0.08),rgba(6,182,212,0.04));border:1px solid var(--border-bright);border-radius:16px;padding:48px;text-align:center}
+.philosophy-card h2{font-size:1.7rem;font-weight:800;margin-bottom:14px}
+.philosophy-card p{color:var(--text-muted);max-width:620px;margin:0 auto 10px;line-height:1.75}
+.cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.btn-primary{padding:13px 24px;background:var(--purple);color:#fff;border-radius:10px;font-weight:600;font-size:0.92rem;transition:background 0.2s,transform 0.2s;display:inline-block;white-space:nowrap}
+.btn-primary:hover{background:var(--purple-light);transform:translateY(-1px)}
+.btn-secondary{padding:13px 24px;border:1px solid var(--border-bright);color:var(--text);border-radius:10px;font-weight:600;font-size:0.92rem;transition:border-color 0.2s,background 0.2s,transform 0.2s;display:inline-block;white-space:nowrap}
+.btn-secondary:hover{border-color:var(--purple);background:rgba(139,92,246,0.08);transform:translateY(-1px)}
+.btn-cyan{padding:13px 24px;border:1px solid rgba(6,182,212,0.35);color:var(--cyan-light);border-radius:10px;font-weight:600;font-size:0.92rem;transition:border-color 0.2s,background 0.2s,transform 0.2s;display:inline-block;white-space:nowrap}
+.btn-cyan:hover{border-color:var(--cyan);background:rgba(6,182,212,0.08);transform:translateY(-1px)}
+
+/* FOOTER */
+.footer{border-top:1px solid var(--border);padding:60px 0 36px;margin-top:60px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:48px}
+@media(max-width:900px){.footer-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.footer-grid{grid-template-columns:1fr}}
+.footer-logo{font-size:1.1rem;font-weight:700;color:var(--purple-light);margin-bottom:12px}
+.footer-desc{font-size:0.85rem;color:var(--text-dim);line-height:1.6}
+.footer h4{font-size:0.8rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-dim);margin-bottom:14px}
+.footer a{display:block;font-size:0.88rem;color:var(--text-muted);margin-bottom:8px;transition:color 0.2s}
+.footer a:hover{color:var(--purple-light)}
+.footer-bottom{border-top:1px solid var(--border);padding-top:20px;font-size:0.82rem;color:var(--text-dim)}
+.footer-bottom a{display:inline;margin-bottom:0;font-size:inherit;color:var(--text-dim);text-decoration:underline;text-underline-offset:3px}
+.footer-bottom a:hover{color:var(--purple-light)}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <nav class="nav">
+    <a href="/" class="logo"><span class="logo-icon">⬡</span>Grey Liquid Labs</a>
+    <div class="nav-links">
+      <a href="/" class="nav-link">Home</a>
+      <a href="/products.html" class="nav-link">Products</a>
+      <a href="/research.html" class="nav-link">Research</a>
+      <a href="/ash.html" class="nav-link">Ash Bot</a>
+      <a href="/haven-server.html" class="nav-link active">Haven Server</a>
+      <a href="/haven.html" class="nav-link">Haven C++</a>
+      <a href="/models.html" class="nav-link">Models</a>
+      <a href="/about.html" class="nav-link">About</a>
+      <a href="https://github.com/ssfdre38/grey-liquid-labs" target="_blank" class="nav-btn">GitHub ↗</a>
+    </div>
+    <button class="menu-toggle" aria-label="Menu">☰</button>
+  </nav>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow" data-gh-version="ssfdre38/haven-server-cs" data-gh-template="⬡ Haven Sovereign Full-Stack AI Suite · {ver}">⬡ Haven Sovereign Full-Stack AI Suite · v2.1.3</div>
+  <h1>Haven <span class="gradient">Server CS &amp; Android Studio</span></h1>
+  <p class="hero-desc">Evolved from Ash Server &amp; superseding Pocket Ash — a hardened <code>.NET 10</code> full-stack AI control plane uniting <code>haven-cpp</code>, <code>haven-diffusion</code>, Antigravity CLI, Multi-Provider Mesh VPNs, Compute Grid v2, Dual-Mode WhatsApp, Local Voice, Hybrid RAG, and SHA-256 verified OTA updates.</p>
+  <div class="cta-row">
+    <a href="https://github.com/ssfdre38/haven-server-cs/releases/download/v2.1.3/HavenSuite-Setup-v2.1.3-win-x64.exe" data-gh-link="ssfdre38/haven-server-cs" data-gh-asset="setup-exe" data-gh-template="⬇ Download Haven Suite {ver}{size}" class="btn-primary">⬇ Download Haven Suite v2.1.3 · 61.2 MB</a>
+    <a href="https://github.com/ssfdre38/haven-ai-studio-android/releases/download/v1.2.0/HavenAIStudio-v1.2.0.apk" data-gh-link="ssfdre38/haven-ai-studio-android" data-gh-asset="apk" data-gh-template="📱 Android APK {ver}{size}" class="btn-cyan">📱 Android APK v1.2.0 · 14.2 MB</a>
+    <a href="https://haven.barrersoftware.com" target="_blank" class="btn-secondary">Haven Portal ↗</a>
+  </div>
+</section>
+
+<!-- ARCHITECTURE SPECS -->
+<section style="padding:20px 0 72px">
+  <div class="container">
+    <div class="spec-card">
+      <div class="section-label" style="margin-bottom:8px">Technical Specs</div>
+      <div class="spec-title">Haven Full-Stack Architecture</div>
+      <div class="spec-sub">Unified control plane specifications for haven-server-cs v2.1.3 and Haven AI Studio for Android v1.2.0</div>
+      <div class="spec-grid">
+        <div>
+          <div class="spec-row"><span class="spec-key">Control Plane</span><span class="spec-val">C# / .NET 10 (haven-server-cs :18799)</span></div>
+          <div class="spec-row"><span class="spec-key">Compute Grid v2</span><span class="spec-val">Channel Multiplexed WS (8 MB · 0-Drop)</span></div>
+          <div class="spec-row"><span class="spec-key">Hybrid RAG + Backups</span><span class="spec-val">Vector + BM25 · SQLite VACUUM INTO</span></div>
+          <div class="spec-row"><span class="spec-key">Bundled Runtimes</span><span class="spec-val">haven-cpp (:11436) + haven-diffusion (:1235)</span></div>
+        </div>
+        <div class="spec-right" style="padding-left:36px;border-left:1px solid var(--border)">
+          <div class="spec-row"><span class="spec-key">Android Companion</span><span class="spec-val">Kotlin + Jetpack Compose (v1.2.0)</span></div>
+          <div class="spec-row"><span class="spec-key">Mesh VPN Subsystem</span><span class="spec-val">NetBird · Tailscale · ZeroTier · WireGuard</span></div>
+          <div class="spec-row"><span class="spec-key">Omnichannel + Voice</span><span class="spec-val">WhatsApp (Cloud/QR) · Discord · Telegram · STT/TTS</span></div>
+          <div class="spec-row"><span class="spec-key">OTA &amp; AGY Subsystem</span><span class="spec-val">SHA-256 Verified OTA · Parallel agy CLI</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ECOSYSTEM SHOWCASE -->
+<section>
+  <div class="container">
+    <div class="section-label">Core Pillars</div>
+    <h2 class="section-title">Everything Needed for Private, Sovereign Local AI</h2>
+    <div class="diff-grid" style="margin-top:32px">
+      <div class="diff-card">
+        <div class="diff-icon">🕸️</div>
+        <h3>Compute Grid v2 (Zero-Drop)</h3>
+        <p>Link desktops, laptops, NAS boxes, or cloud GPU hosts over LAN or Mesh VPN. Uses <code>Channel&lt;GridStreamEvent&gt;</code> multiplexed streaming, 8 MB multi-frame reassembly, GPU/VRAM/model-aware load balancing, and live hot-join/hot-leave without restarting.</p>
+      </div>
+      <div class="diff-card">
+        <div class="diff-icon">🌐</div>
+        <h3>Multi-Provider Mesh VPN &amp; Exposure Guard</h3>
+        <p>Simultaneously detects NetBird, Tailscale, ZeroTier, and WireGuard, scans peers on <code>:18799/:11436/:1235</code>, supports dual <code>Mesh IP + 127.0.0.1</code> binding, and surfaces a live Public Exposure banner with 1-click Lock to Mesh.</p>
+      </div>
+      <div class="diff-card">
+        <div class="diff-icon">📱</div>
+        <h3>Haven AI Studio for Android (v1.2.0)</h3>
+        <p>Native Kotlin + Jetpack Compose companion replacing retired Pocket Ash. Features Mesh FQDN-first QR pairing, live SSE chat, Voice Mic STT &amp; Piper TTS playback, SigLIP Vision, Diffusion Studio, remote Model Hub downloads, and live Stack/Grid telemetry.</p>
+      </div>
+      <div class="diff-card">
+        <div class="diff-icon">⚡</div>
+        <h3>Antigravity CLI (agy) &amp; Smart Auto Router</h3>
+        <p>Auto-detects host <code>agy</code> CLI with parallel <code>usage</code> + <code>models</code> probes, groups thinking-effort variants cleanly, enters zero-poll standby sleep until needed, and reports live <code>ACTIVE · STANDBY / AWAKE / BUSY</code> status in Admin.</p>
+      </div>
+      <div class="diff-card">
+        <div class="diff-icon">💬</div>
+        <h3>Dual-Mode WhatsApp, Voice &amp; Hybrid RAG</h3>
+        <p>Connect via Meta Cloud API or the bundled Baileys QR Bridge right in Admin alongside Discord &amp; Telegram — unified with shared 64-bit HMB memory, local Whisper STT / Piper TTS (<code>/v1/audio/*</code>), and vector + BM25 Hybrid RAG.</p>
+      </div>
+      <div class="diff-card">
+        <div class="diff-icon">🔒</div>
+        <h3>Hardened SHA-256 OTA &amp; WAL Backups</h3>
+        <p>Updates enforce GitHub release allowlists, mandatory SHA-256 digest checks, Zip-Slip guards, Server or Full-Suite (<code>bin/</code>) upgrades, and automatic <code>.old</code> rollback — paired with hot SQLite <code>VACUUM INTO</code> online backups.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS & CODE -->
+<section style="background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div class="container">
+    <div class="section-label">Deployment</div>
+    <h2 class="section-title" style="margin-bottom:24px">Running the Full Stack &amp; Compute Grid</h2>
+    <p style="color:var(--text-muted);margin-bottom:32px;max-width:740px">Install the Windows All-In-One Suite or Linux <code>.deb</code>/<code>.rpm</code>, then link additional GPU workstations into your Compute Grid v2 over NetBird or Tailscale in one command.</p>
+
+    <div style="background:var(--bg);border:1px solid var(--border-bright);border-radius:12px;padding:24px;font-family:'JetBrains Mono',monospace;font-size:0.84rem;line-height:1.65;overflow-x:auto;margin-bottom:24px">
+      <span style="color:var(--text-dim)"># Launch the full sovereign stack on your primary workstation</span><br>
+      <span style="color:var(--cyan-light)">./haven-server-cs</span><br><br>
+      <span style="color:var(--text-dim)"># Hot-join another GPU machine as a Compute Grid v2 worker over Mesh VPN</span><br>
+      <span style="color:var(--cyan-light)">./haven-server-cs --worker --master http://haven-node.mesh.example:18799 --token GRID_TOKEN</span>
+    </div>
+  </div>
+</section>
+
+<!-- OPEN SOURCE CODE INSPECTION -->
+<section>
+  <div class="container">
+    <div class="philosophy-card">
+      <div class="section-label" style="margin-bottom:10px">Inspect &amp; Deploy</div>
+      <h2>100% Open Source &amp; Auditable (AGPLv3 + Commercial)</h2>
+      <p>Every layer of Haven AI Suite — control plane, C++20 LLM engine, clean-room diffusion engine, and Android client — is open source and verifiable with SHA-256 release checksums.</p>
+      <div class="cta-row">
+        <a href="https://github.com/ssfdre38/haven-server-cs" target="_blank" class="btn-primary">haven-server-cs on GitHub ↗</a>
+        <a href="https://github.com/ssfdre38/haven-ai-studio-android" target="_blank" class="btn-cyan">haven-ai-studio-android ↗</a>
+        <a href="https://haven.barrersoftware.com" target="_blank" class="btn-secondary">haven.barrersoftware.com ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">⬡ Grey Liquid Labs</div>
+        <p class="footer-desc">Independent AI research laboratory exploring model compression, AI autonomy, bare-metal runtimes, and democratized intelligence.</p>
+      </div>
+      <div>
+        <h4>Research</h4>
+        <a href="/research.html">All Papers</a>
+        <a href="/research.html#compression">Model Compression</a>
+        <a href="/research.html#autonomy">Autonomy &amp; Agency</a>
+      </div>
+      <div>
+        <h4>Projects</h4>
+        <a href="/products.html">Products Hub</a>
+        <a href="/lora-forge.html">LoRA Forge</a>
+        <a href="/diffusion-forge.html">Diffusion Forge</a>
+        <a href="/haven-diffusion.html">Haven Diffusion</a>
+        <a href="/ash.html">Ash AI System</a>
+        <a href="/haven-server.html">Haven Server</a>
+        <a href="/haven.html">Haven C++ Engine</a>
+        <a href="/models.html">Published Models</a>
+        <a href="https://github.com/ssfdre38/grey-liquid-labs" target="_blank">GitHub</a>
+      </div>
+      <div>
+        <h4>Connect</h4>
+        <a href="https://github.com/ssfdre38" target="_blank">GitHub Profile</a>
+        <a href="https://huggingface.co/ssfdre38" target="_blank">HuggingFace</a>
+        <a href="https://ko-fi.com/ssfdre38" target="_blank">Support Research ♥</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Grey Liquid Labs &amp; Barrer Software — Independent AI Research | <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+const btn = document.querySelector('.menu-toggle');
+const nav = document.querySelector('.nav');
+btn.addEventListener('click', () => { nav.classList.toggle('open'); btn.textContent = nav.classList.contains('open') ? '✕' : '☰'; });
+document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => { nav.classList.remove('open'); btn.textContent = '☰'; }));
+</script>
+
+<!-- Unified Network Hub Widget -->
+<div id="unified-network-hub" style="position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 99999; font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;">
+    <button id="unh-trigger" style="background: rgba(15, 15, 20, 0.85); border: 1px solid rgba(139, 92, 246, 0.25); color: #f8fafc; padding: 0.6rem 1.2rem; border-radius: 9999px; font-weight: 600; font-size: 0.85rem; cursor: pointer; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 4px 15px rgba(0,0,0,0.3); display: flex; align-items: center; gap: 0.5rem; transition: all 0.3s; height: 38px;">
+        <span style="color: #a855f7; font-size: 1rem; line-height: 1;">✦</span> Network Ecosystem
+    </button>
+    <div id="unh-menu" style="display: none; position: absolute; bottom: 3.5rem; right: 0; background: rgba(10, 10, 14, 0.95); border: 1px solid rgba(139, 92, 246, 0.25); border-radius: 14px; width: 240px; padding: 0.75rem; box-shadow: 0 -10px 30px rgba(0,0,0,0.5); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);">
+        <div style="font-size: 0.75rem; font-weight: 700; color: #64748b; padding: 0.25rem 0.5rem 0.5rem; border-bottom: 1px solid rgba(255,255,255,0.05); margin-bottom: 0.5rem; letter-spacing: 0.05em; text-transform: uppercase;">BARRER NETWORK</div>
+        <a href="https://barrersoftware.com" style="display: block; padding: 0.5rem; color: #e2e8f0; text-decoration: none; border-radius: 8px; transition: 0.2s;" onmouseover="this.style.background='rgba(139,92,246,0.1)'" onmouseout="this.style.background='transparent'">
+            <div style="font-weight: 600; font-size: 0.9rem;">Barrer Software</div>
+            <div style="font-size: 0.75rem; color: #94a3b8;">Main Software Portal</div>
+        </a>
+        <a href="https://haven.barrersoftware.com" style="display: block; padding: 0.5rem; color: #e2e8f0; text-decoration: none; border-radius: 8px; transition: 0.2s;" onmouseover="this.style.background='rgba(139,92,246,0.1)'" onmouseout="this.style.background='transparent'">
+            <div style="font-weight: 600; font-size: 0.9rem;">Haven AI Suite</div>
+            <div style="font-size: 0.75rem; color: #94a3b8;">Full-Stack Local AI Portal</div>
+        </a>
+        <a href="https://grey-liquid.com" style="display: block; padding: 0.5rem; color: #e2e8f0; text-decoration: none; border-radius: 8px; transition: 0.2s;" onmouseover="this.style.background='rgba(139,92,246,0.1)'" onmouseout="this.style.background='transparent'">
+            <div style="font-weight: 600; font-size: 0.9rem;">Grey Liquid Labs</div>
+            <div style="font-size: 0.75rem; color: #94a3b8;">Research &amp; Dev Labs</div>
+        </a>
+        <a href="https://ash-forge.com" style="display: block; padding: 0.5rem; color: #e2e8f0; text-decoration: none; border-radius: 8px; transition: 0.2s;" onmouseover="this.style.background='rgba(139,92,246,0.1)'" onmouseout="this.style.background='transparent'">
+            <div style="font-weight: 600; font-size: 0.9rem;">Ash Forge</div>
+            <div style="font-size: 0.75rem; color: #94a3b8;">Modular AI Ecosystem</div>
+        </a>
+        <a href="https://g4turbo.com" style="display: block; padding: 0.5rem; color: #e2e8f0; text-decoration: none; border-radius: 8px; transition: 0.2s;" onmouseover="this.style.background='rgba(139,92,246,0.1)'" onmouseout="this.style.background='transparent'">
+            <div style="font-weight: 600; font-size: 0.9rem;">G4 Turbo</div>
+            <div style="font-size: 0.75rem; color: #94a3b8;">Specialized Gemma Models</div>
+        </a>
+        <a href="https://micant.org" style="display: block; padding: 0.5rem; color: #e2e8f0; text-decoration: none; border-radius: 8px; transition: 0.2s;" onmouseover="this.style.background='rgba(139,92,246,0.1)'" onmouseout="this.style.background='transparent'">
+            <div style="font-weight: 600; font-size: 0.9rem;">MicaNT OS</div>
+            <div style="font-size: 0.75rem; color: #94a3b8;">Clean-Room Sovereign OS</div>
+        </a>
+    </div>
+</div>
+<script>
+    (function() {
+        const trigger = document.getElementById('unh-trigger');
+        const menu = document.getElementById('unh-menu');
+        if (trigger && menu) {
+            trigger.addEventListener('click', function(e) {
+                e.stopPropagation();
+                menu.style.display = menu.style.display === 'none' ? 'block' : 'none';
+            });
+            document.addEventListener('click', function() { menu.style.display = 'none'; });
+            menu.addEventListener('click', function(e) { e.stopPropagation(); });
+        }
+    })();
+</script>
+<script src="/assets/release-sync.js" defer></script>
+</body>
+</html>

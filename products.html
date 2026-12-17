@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Products — Native AI Studios &amp; Bare-Metal Engines — Grey Liquid Labs</title>
+<meta name="description" content="Explore native, zero-bloat AI software built by Grey Liquid Labs &amp; Barrer Software: LoRA Forge (universal diffusion LoRA studio), Diffusion Forge (from-scratch image model studio), Haven Diffusion (clean-room ISO C++20 diffusion inference engine), Haven C++ (bare-metal TPU/CPU runtime), and Mind Forge.">
+<link rel="icon" type="image/svg+xml" href="assets/lora-forge.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#080810;--surface:#0d0d1a;--surface2:#12121f;
+  --border:rgba(139,92,246,0.15);--border-bright:rgba(139,92,246,0.35);
+  --purple:#8b5cf6;--purple-light:#a78bfa;
+  --cyan:#06b6d4;--cyan-light:#67e8f9;
+  --green:#10b981;--green-light:#6ee7b7;
+  --orange:#f59e0b;
+  --ember:#ff6a2b;--ember-light:#ff9f43;
+  --text:#e2e8f0;--text-muted:#94a3b8;--text-dim:#64748b;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;line-height:1.6;min-height:100vh}
+a{color:inherit;text-decoration:none}
+code{font-family:'JetBrains Mono',monospace;font-size:0.84em;background:rgba(139,92,246,0.1);border:1px solid rgba(139,92,246,0.2);padding:2px 6px;border-radius:5px;color:var(--cyan-light)}
+.container{max-width:1180px;margin:0 auto;padding:0 24px}
+
+/* HEADER */
+.header{position:sticky;top:0;z-index:100;background:rgba(8,8,16,0.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:15px 24px;max-width:1180px;margin:0 auto;position:relative;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-size:1.08rem;font-weight:700;color:var(--text);transition:opacity 0.2s;white-space:nowrap}
+.logo:hover{opacity:0.85}
+.logo-icon{color:var(--purple);font-size:1.35rem}
+.nav-links{display:flex;align-items:center;gap:3px}
+.nav-link{padding:7px 10px;border-radius:8px;font-size:0.85rem;font-weight:500;color:var(--text-muted);transition:color 0.2s,background 0.2s;white-space:nowrap}
+.nav-link:hover{color:var(--text);background:rgba(139,92,246,0.08)}
+.nav-link.active{color:var(--purple-light);background:rgba(139,92,246,0.1)}
+.nav-btn{padding:7px 14px;border-radius:8px;border:1px solid var(--border-bright);color:var(--purple-light);font-size:0.85rem;font-weight:500;transition:background 0.2s,border-color 0.2s;white-space:nowrap;margin-left:4px}
+.nav-btn:hover{background:rgba(139,92,246,0.12);border-color:var(--purple)}
+.menu-toggle{display:none;background:none;border:1px solid var(--border);color:var(--text);padding:8px 12px;border-radius:8px;cursor:pointer;font-size:18px}
+@media(max-width:980px){
+  .menu-toggle{display:block}
+  .nav-links{display:none;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:rgba(8,8,16,0.98);border-bottom:1px solid var(--border);padding:16px;gap:8px}
+  .nav.open .nav-links{display:flex}
+  .nav-links .nav-btn{text-align:center;margin-left:0}
+}
+
+/* HERO */
+.hero{padding:88px 24px 64px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:960px;height:520px;background:radial-gradient(ellipse at center,rgba(139,92,246,0.16) 0%,rgba(6,182,212,0.08) 45%,transparent 70%);pointer-events:none}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(139,92,246,0.12);border:1px solid var(--border-bright);border-radius:100px;padding:6px 16px;font-size:0.78rem;font-weight:700;color:var(--purple-light);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:24px}
+.hero h1{font-size:clamp(2.4rem,6vw,3.9rem);font-weight:900;margin-bottom:18px;letter-spacing:-0.03em;line-height:1.1}
+.hero h1 .gradient{background:linear-gradient(135deg,var(--purple-light),var(--cyan-light),var(--green-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-desc{font-size:1.12rem;color:var(--text-muted);max-width:720px;margin:0 auto 32px;line-height:1.75}
+.hero-pillars{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.pill-tag{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:999px;background:var(--surface);border:1px solid var(--border);font-size:0.82rem;color:var(--text-muted);font-weight:500}
+.pill-tag strong{color:var(--text)}
+
+/* SECTIONS */
+section{padding:64px 0}
+.section-band{background:var(--surface2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.section-label{font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--purple-light);margin-bottom:10px}
+.section-label.cyan{color:var(--cyan-light)}
+.section-label.green{color:var(--green-light)}
+.section-title{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800;margin-bottom:12px;letter-spacing:-0.02em}
+.section-desc{color:var(--text-muted);max-width:720px;line-height:1.75;margin-bottom:36px}
+
+/* BUTTONS */
+.btn-primary{padding:12px 22px;background:var(--purple);color:#fff;border-radius:10px;font-weight:600;font-size:0.9rem;transition:background 0.2s,transform 0.2s;display:inline-flex;align-items:center;gap:8px}
+.btn-primary:hover{background:var(--purple-light);transform:translateY(-1px)}
+.btn-cyan{padding:12px 22px;border:1px solid rgba(6,182,212,0.45);background:rgba(6,182,212,0.08);color:var(--cyan-light);border-radius:10px;font-weight:600;font-size:0.9rem;transition:border-color 0.2s,background 0.2s,transform 0.2s;display:inline-flex;align-items:center;gap:8px}
+.btn-cyan:hover{border-color:var(--cyan);background:rgba(6,182,212,0.16);transform:translateY(-1px)}
+.btn-ember{padding:12px 22px;background:linear-gradient(135deg,var(--ember),var(--ember-light));color:#0b0d12;border-radius:10px;font-weight:700;font-size:0.9rem;transition:filter 0.2s,transform 0.2s;display:inline-flex;align-items:center;gap:8px}
+.btn-ember:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.btn-secondary{padding:12px 22px;border:1px solid var(--border-bright);color:var(--text);border-radius:10px;font-weight:600;font-size:0.9rem;transition:border-color 0.2s,background 0.2s,transform 0.2s;display:inline-flex;align-items:center;gap:8px}
+.btn-secondary:hover{border-color:var(--purple);background:rgba(139,92,246,0.08);transform:translateY(-1px)}
+
+/* BADGES */
+.badge-green{display:inline-block;padding:4px 11px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.35);border-radius:100px;font-size:0.74rem;font-weight:700;color:var(--green-light);white-space:nowrap}
+.badge-purple{display:inline-block;padding:4px 11px;background:rgba(139,92,246,0.14);border:1px solid rgba(139,92,246,0.35);border-radius:100px;font-size:0.74rem;font-weight:700;color:var(--purple-light);white-space:nowrap}
+.badge-cyan{display:inline-block;padding:4px 11px;background:rgba(6,182,212,0.14);border:1px solid rgba(6,182,212,0.35);border-radius:100px;font-size:0.74rem;font-weight:700;color:var(--cyan-light);white-space:nowrap}
+.badge-amber{display:inline-block;padding:4px 11px;background:rgba(245,158,11,0.14);border:1px solid rgba(245,158,11,0.35);border-radius:100px;font-size:0.74rem;font-weight:700;color:#fcd34d;white-space:nowrap}
+.badge-ember{display:inline-block;padding:4px 11px;background:rgba(255,106,43,0.14);border:1px solid rgba(255,106,43,0.38);border-radius:100px;font-size:0.74rem;font-weight:700;color:var(--ember-light);white-space:nowrap}
+
+/* FLAGSHIP PRODUCT CARDS */
+.flagship-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+@media(max-width:920px){.flagship-grid{grid-template-columns:minmax(0,1fr)}}
+.product-card{background:var(--surface);border:1px solid var(--border-bright);border-radius:18px;padding:32px;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:18px;transition:transform 0.2s,border-color 0.2s}
+.product-card:hover{transform:translateY(-3px);border-color:var(--purple)}
+.product-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--purple),var(--cyan))}
+.product-card.cyan-accent::before{background:linear-gradient(90deg,var(--cyan),var(--green))}
+.product-card.cyan-accent:hover{border-color:var(--cyan)}
+.product-card.ember-accent::before{background:linear-gradient(90deg,var(--ember),var(--ember-light),var(--purple))}
+.product-card.ember-accent:hover{border-color:var(--ember)}
+.product-card.flagship-wide{grid-column:1 / -1}
+.wide-body{display:grid;grid-template-columns:1.05fr 1fr;gap:26px;align-items:start}
+@media(max-width:920px){.wide-body{grid-template-columns:1fr}}
+.wide-right{display:flex;flex-direction:column;gap:16px;height:100%}
+.product-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.product-brand{display:flex;align-items:center;gap:16px}
+.product-icon{width:64px;height:64px;flex-shrink:0;border-radius:14px}
+.product-brand h2{font-size:1.55rem;font-weight:800;line-height:1.15;margin-bottom:4px}
+.product-tagline{font-size:0.86rem;color:var(--cyan-light);font-weight:600}
+.product-shot{display:block;border-radius:12px;overflow:hidden;border:1px solid rgba(139,92,246,0.28);background:#070910;box-shadow:0 12px 32px rgba(0,0,0,0.45);transition:border-color 0.2s,transform 0.2s}
+.product-shot:hover{border-color:var(--cyan);transform:translateY(-2px)}
+.product-shot img{display:block;width:100%;height:auto}
+.product-shot-cap{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:rgba(12,15,25,0.95);border-top:1px solid var(--border);font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:var(--text-muted)}
+.product-desc{color:var(--text-muted);font-size:0.95rem;line-height:1.7}
+.spec-list{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin:4px 0}
+@media(max-width:560px){.spec-list{grid-template-columns:1fr}}
+.spec-list li{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:0.83rem;color:var(--text-muted);line-height:1.45}
+.spec-list li strong{display:block;color:var(--text);font-size:0.84rem;margin-bottom:2px}
+.product-footer{margin-top:auto;padding-top:14px;border-top:1px solid var(--border);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.product-footer .btn-primary,.product-footer .btn-cyan,.product-footer .btn-ember,.product-footer .btn-secondary{padding:10px 16px;font-size:0.86rem}
+
+/* SIBLING ECOSYSTEM GRID */
+.eco-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px}
+.eco-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:12px;transition:border-color 0.2s,transform 0.2s}
+.eco-card:hover{border-color:var(--border-bright);transform:translateY(-2px)}
+.eco-card h3{font-size:1.12rem;font-weight:800}
+.eco-card p{font-size:0.9rem;color:var(--text-muted);line-height:1.65;flex:1}
+.eco-meta{font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:var(--cyan-light)}
+.card-link{font-size:0.88rem;color:var(--purple-light);font-weight:600;transition:color 0.2s}
+.card-link:hover{color:var(--cyan-light)}
+
+/* ARCHITECTURE COMPARISON TABLE */
+.table-wrap{overflow-x:auto;border-radius:12px;border:1px solid var(--border);background:var(--surface)}
+table{width:100%;border-collapse:collapse}
+thead{background:rgba(18,18,31,0.95)}
+th{padding:12px 14px;text-align:left;font-size:0.74rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-dim);border-bottom:1px solid var(--border);white-space:nowrap}
+td{padding:13px 14px;font-size:0.86rem;border-bottom:1px solid var(--border);color:var(--text-muted)}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(139,92,246,0.04)}
+td strong{color:var(--text)}
+.td-mono{font-family:'JetBrains Mono',monospace;font-size:0.8rem;color:var(--cyan-light)}
+
+/* ETHOS CALLOUT */
+.ethos-box{background:linear-gradient(135deg,rgba(139,92,246,0.12),rgba(6,182,212,0.06));border:1px solid var(--border-bright);border-radius:16px;padding:36px;display:grid;grid-template-columns:1.4fr 1fr;gap:28px;align-items:center}
+@media(max-width:800px){.ethos-box{grid-template-columns:1fr}}
+.ethos-box h2{font-size:1.55rem;font-weight:800;margin-bottom:10px}
+.ethos-box p{color:var(--text-muted);line-height:1.7}
+
+/* FOOTER */
+.footer{border-top:1px solid var(--border);padding:60px 0 30px;margin-top:60px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:48px}
+@media(max-width:900px){.footer-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.footer-grid{grid-template-columns:1fr}}
+.footer-logo{font-size:1.1rem;font-weight:700;color:var(--purple-light);margin-bottom:12px}
+.footer-desc{font-size:0.85rem;color:var(--text-dim);line-height:1.6}
+.footer h4{font-size:0.8rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-dim);margin-bottom:14px}
+.footer a{display:block;font-size:0.88rem;color:var(--text-muted);margin-bottom:8px;transition:color 0.2s}
+.footer a:hover{color:var(--purple-light)}
+.footer-bottom{border-top:1px solid var(--border);padding-top:20px;font-size:0.82rem;color:var(--text-dim)}
+.footer-bottom a{display:inline;margin-bottom:0;font-size:inherit;color:var(--text-dim);text-decoration:underline;text-underline-offset:3px}
+.ecosystem-signature a{display:inline!important;margin-bottom:0!important;font-size:inherit!important}
+.footer-bottom a:hover{color:var(--purple-light)}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <nav class="nav">
+    <a href="/" class="logo">
+      <span class="logo-icon">⬡</span>
+      Grey Liquid Labs
+    </a>
+    <div class="nav-links">
+      <a href="/" class="nav-link">Home</a>
+      <a href="/products.html" class="nav-link active">Products</a>
+      <a href="/foundry.html" class="nav-link">Foundry</a>
+      <a href="/research.html" class="nav-link">Research</a>
+      <a href="/haven.html" class="nav-link">Haven C++</a>
+      <a href="/models.html" class="nav-link">Models</a>
+      <a href="/ash.html" class="nav-link">Ash Bot</a>
+      <a href="/haven-server.html" class="nav-link">Haven Server</a>
+      <a href="/about.html" class="nav-link">About</a>
+      <a href="https://github.com/ssfdre38" target="_blank" class="nav-btn">GitHub ↗</a>
+    </div>
+    <button class="menu-toggle" aria-label="Menu">☰</button>
+  </nav>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">⬡ Native AI Software Suite · AGPLv3 | Commercial | Resell</div>
+  <h1>Unified Native Studios.<br><span class="gradient">Zero Duct-Tape Stacks.</span></h1>
+  <p class="hero-desc">Real desktop studios, scriptable CLIs, embedded headless Web UIs, and bare-metal inference engines — built as cohesive, installable systems instead of half-baked Python web wrappers. Train once, export standard open formats, and run anywhere.</p>
+  <div class="hero-pillars">
+    <span class="pill-tag"><strong>Zero-NuGet .NET 10</strong> &amp; Pure C++20</span>
+    <span class="pill-tag"><strong>Universal Outputs</strong> (.safetensors &amp; GGUF v3)</span>
+    <span class="pill-tag"><strong>100% Output Ownership</strong> (No Copyleft on Your Weights)</span>
+    <span class="pill-tag"><strong>AGPLv3 | Commercial | Resell</strong> Multi-Licensed</span>
+  </div>
+</section>
+
+<!-- FLAGSHIP DIFFUSION STUDIOS -->
+<section style="padding-top:20px">
+  <div class="container">
+    <div class="section-label">Flagship Diffusion Suite</div>
+    <h2 class="section-title">Train LoRAs, Forge Models &amp; Run Bare-Metal Diffusion</h2>
+    <p class="section-desc">Three dedicated sovereign products covering the complete image &amp; video generation lifecycle — two zero-NuGet <code>.NET 10</code> creation studios (<strong>LoRA Forge</strong> &amp; <strong>Diffusion Forge</strong>) paired with our zero-dependency ISO C++20 inference engine (<strong>Haven Diffusion</strong>).</p>
+
+    <div class="flagship-grid">
+
+      <!-- LORA FORGE -->
+      <article class="product-card">
+        <div class="product-head">
+          <div class="product-brand">
+            <img src="assets/lora-forge.svg" alt="LoRA Forge Icon" class="product-icon" width="64" height="64">
+            <div>
+              <h2>LoRA Forge</h2>
+              <div class="product-tagline">Universal Diffusion LoRA Studio</div>
+            </div>
+          </div>
+          <span class="badge-green" data-gh-version="ash-forge/lora-forge" data-gh-template="{ver} Live">Latest Live</span>
+        </div>
+
+        <a href="/lora-forge.html" class="product-shot" title="View LoRA Forge details &amp; Headless Web UI">
+          <img src="assets/lora-forge-desktop.png" alt="LoRA Forge Native Windows WPF Studio Screenshot" loading="eager">
+          <div class="product-shot-cap">
+            <span data-gh-version="ash-forge/lora-forge" data-gh-template="LIVE CAPTURE · LoRA Forge {ver} (.NET 10 WPF)">LIVE CAPTURE · LoRA Forge (.NET 10 WPF)</span>
+            <span style="color:var(--cyan-light)">Desktop + Web UI →</span>
+          </div>
+        </a>
+
+        <p class="product-desc">End-to-end dataset auditing, perceptual deduplication, WD14 ONNX &amp; Vision LLM auto-captioning, tag hygiene, image &amp; video LoRA training (Local CPU, CUDA GPU, Multi-Chip Cloud TPU), and streaming SafeTensors conversion — in one native Windows studio, Linux/Windows CLI, and embedded Headless Web UI.</p>
+
+        <ul class="spec-list">
+          <li><strong>Universal .safetensors</strong>Works out-of-the-box in ComfyUI, A1111/Forge, InvokeAI, Diffusers, <code>sd.cpp</code>, Civitai &amp; Haven.</li>
+          <li><strong>Image + Video LoRAs</strong>SD 1.5, SDXL, Pony V6 XL, FLUX.1, Wan 2.1/2.2, and LTX-2 with 16px-aligned ffmpeg &amp; keyframe consensus.</li>
+          <li><strong>Headless Web UI &amp; VPN</strong>Zero-admin <code>TcpListener</code> binds localhost, LAN, or NetBird/Tailscale VPN IPs on any custom port.</li>
+          <li><strong>Real Installers</strong>Signed-checksum Windows Inno Setup <code>.exe</code>, PowerShell 1-liner, and Linux <code>systemd</code> installer.</li>
+        </ul>
+
+        <div class="product-footer">
+          <a href="/lora-forge.html" class="btn-primary">Explore LoRA Forge →</a>
+          <a href="https://github.com/ash-forge/lora-forge/releases/latest" data-gh-link="ash-forge/lora-forge" data-gh-asset="setup-exe" data-gh-template="⬇ Download {ver}" class="btn-cyan">⬇ Download Latest ↗</a>
+          <a href="https://github.com/ash-forge/lora-forge" target="_blank" class="btn-secondary">GitHub ↗</a>
+        </div>
+      </article>
+
+      <!-- DIFFUSION FORGE -->
+      <article class="product-card cyan-accent">
+        <div class="product-head">
+          <div class="product-brand">
+            <img src="assets/diffusion-forge.svg" alt="Diffusion Forge Icon" class="product-icon" width="64" height="64">
+            <div>
+              <h2>Diffusion Forge</h2>
+              <div class="product-tagline" style="color:var(--green-light)">From-Scratch Image Model Studio</div>
+            </div>
+          </div>
+          <span class="badge-green" data-gh-version="ash-forge/diffusion-forge" data-gh-template="{ver} Live">v0.5.0 Live</span>
+        </div>
+
+        <a href="/diffusion-forge.html" class="product-shot" style="border-color:rgba(6,182,212,0.32)" title="View Diffusion Forge architecture &amp; workflow">
+          <img src="assets/diffusion-forge-desktop.png" alt="Diffusion Forge Native .NET 10 From-Scratch Studio Screenshot" loading="eager">
+          <div class="product-shot-cap">
+            <span data-gh-version="ash-forge/diffusion-forge" data-gh-template="LIVE CAPTURE · Diffusion Forge {ver} (.NET 10 WPF)">LIVE CAPTURE · Diffusion Forge (.NET 10 WPF)</span>
+            <span style="color:var(--green-light)">From-Scratch DiT →</span>
+          </div>
+        </a>
+
+        <p class="product-desc">Build a brand-new image generation model completely from scratch using only your own images — zero pretrained checkpoints required. Seven of eight pipeline stages run 100% natively in zero-NuGet <code>.NET 10</code> C#, including clean-room tokenizer training, SIMD C# image generation, GGUF v3 <code>Q8_0</code> export, and a hot-RAM OpenAI HTTP server.</p>
+
+        <ul class="spec-list">
+          <li><strong>100% Clean-Room Mode</strong>Train your own KL-VAE, Text Transformer, and Rectified Flow DiT from random init (Micro 27M → XL 1.6B).</li>
+          <li><strong>Zero-Python Inference</strong>Native <code>.NET 10</code> SIMD C# prompt-to-PNG engine runs portable <code>.safetensors</code> bundles with zero Python.</li>
+          <li><strong>Native GGUF v3 Export</strong>Constant-RAM 2-pass binary exporter supporting <code>Q8_0</code>, <code>BF16</code>, <code>F16</code>, and <code>F32</code> with float precision guards.</li>
+          <li><strong>OpenAI Image API</strong>Built-in <code>/v1/images/generations</code> &amp; <code>/v1/forge/*</code> server with hot-loaded RAM weights.</li>
+        </ul>
+
+        <div class="product-footer">
+          <a href="/diffusion-forge.html" class="btn-cyan">Explore Diffusion Forge →</a>
+          <a href="https://github.com/ash-forge/diffusion-forge/releases/latest" data-gh-link="ash-forge/diffusion-forge" data-gh-asset="setup-exe" data-gh-template="⬇ Download {ver}" class="btn-primary">⬇ Download Latest ↗</a>
+          <a href="https://github.com/ash-forge/diffusion-forge" target="_blank" class="btn-secondary">GitHub ↗</a>
+        </div>
+      </article>
+
+      <!-- HAVEN DIFFUSION -->
+      <article class="product-card ember-accent flagship-wide">
+        <div class="product-head">
+          <div class="product-brand">
+            <img src="assets/haven-diffusion.svg" alt="Haven Diffusion Icon" class="product-icon" width="64" height="64">
+            <div>
+              <h2>Haven Diffusion</h2>
+              <div class="product-tagline" style="color:var(--ember-light)">Clean-Room ISO C++20 Diffusion Engine &amp; Embedded Studio</div>
+            </div>
+          </div>
+          <span class="badge-ember" data-gh-version="ssfdre38/haven-diffusion" data-gh-template="{ver} Live · Pure C++20">Pure C++20 · Open Source Live</span>
+        </div>
+
+        <div class="wide-body">
+          <a href="/haven-diffusion.html" class="product-shot" style="border-color:rgba(255,106,43,0.38)" title="Explore Haven Diffusion architecture, CLI &amp; Studio WebUI">
+            <img src="assets/haven-diffusion-studio.png" alt="Haven Diffusion Embedded Obsidian + Ember Studio WebUI Screenshot" loading="eager">
+            <div class="product-shot-cap">
+              <span>LIVE CAPTURE · haven-diff-server (Zero-Dep C++20 Studio)</span>
+              <span style="color:var(--ember-light)">Obsidian + Ember Studio →</span>
+            </div>
+          </a>
+
+          <div class="wide-right">
+            <p class="product-desc">A 100% clean-room, zero-dependency ISO C++20 diffusion inference engine and embedded HTTP/SSE Studio — built completely from scratch with zero <code>ggml</code>, zero <code>stable-diffusion.cpp</code>, zero <code>libpng</code>/<code>zlib</code>, and zero Python runtime. Runs SD 1.5, SDXL, Flux.1 (<code>dev</code>/<code>schnell</code> + clean-room T5-XXL), and <a href="/diffusion-forge.html" style="color:var(--cyan-light);text-decoration:underline">DiffusionForge</a> <code>HavenBundle</code> models from a single compiled binary.</p>
+
+            <ul class="spec-list">
+              <li><strong>AVX2 + Winograd + FlashAttn-2</strong>Fused F16 Winograd <code>F(2x2, 3x3)</code> Conv2D, online FlashAttention-2, and zero-copy <code>mmap</code> Safetensors &amp; GGUF v2/v3 (<code>Q2_K</code>–<code>Q8_1</code>, <code>IQ4_XS</code>).</li>
+              <li><strong>Live Multi-LoRA &amp; Hot-Swap</strong>Stack multiple Kohya SD1.5/SDXL LoRAs directly over mmap weights without mutation, and hot-swap checkpoints live.</li>
+              <li><strong>img2img, Inpaint &amp; Upscale</strong>In-house RFC 1951 PNG/DEFLATE codec, masked inpainting, tiled RRDBNet ESRGAN, Mitchell-Netravali, and 3×3 De-Halo.</li>
+              <li><strong>Haven-Native &amp; OpenAI API</strong>Binary <code>HAVENMEM v2</code> recall, <code>AutoCap</code>, <code>RegionalPredictor</code>, Golden Parity (<code>PSNR</code>/<code>SSIM</code>), and <code>/v1/images/generations</code>.</li>
+            </ul>
+
+            <div class="product-footer">
+              <a href="/haven-diffusion.html" class="btn-ember">Explore Haven Diffusion →</a>
+              <a href="https://github.com/ssfdre38/haven-diffusion/releases/latest" data-gh-link="ssfdre38/haven-diffusion" data-gh-asset="setup-exe" data-gh-template="⬇ Download {ver}" class="btn-cyan">⬇ Download Latest ↗</a>
+              <a href="https://github.com/ssfdre38/haven-diffusion" target="_blank" class="btn-secondary">GitHub ↗</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- COMPLETE SOVEREIGN STUDIO MATRIX -->
+<section class="section-band">
+  <div class="container">
+    <div class="section-label cyan">The Complete Studio Ecosystem</div>
+    <h2 class="section-title">Every Layer — Models, Adapters, Training &amp; Bare-Metal Serving</h2>
+    <p class="section-desc">Each product solves one domain cleanly without forcing ecosystem lock-in. Mix and match them with ComfyUI, Ollama, llama.cpp, Hugging Face, or Google Cloud TPUs.</p>
+
+    <div class="table-wrap" style="margin-bottom:36px">
+      <table>
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Role</th>
+            <th>Core Stack</th>
+            <th>Standard Output / Format</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong><a href="https://ash-forge.com/data-forge/" target="_blank" style="color:var(--green-light)">Data Forge ↗</a></strong></td>
+            <td>Universal dataset hygiene, SimHash64 near-dedup, PII scrubbing &amp; synthetic Q&amp;A/DPO</td>
+            <td class="td-mono">.NET 10 WPF + CLI + Web (:18970)</td>
+            <td>ChatML / DPO <code>.jsonl</code> &amp; POSIX <code>.tar</code></td>
+            <td><span class="badge-green" data-gh-version="ash-forge/data-forge" data-gh-template="{ver} Released">v0.1.0 Released</span></td>
+          </tr>
+          <tr>
+            <td><strong><a href="https://ash-forge.com/mind-forge/" target="_blank" style="color:var(--purple-light)">Mind Forge ↗</a></strong></td>
+            <td>Sub-309ms zero-copy 400 GB LLM architecture inspector, SLERP &amp; GGUF quantizer</td>
+            <td class="td-mono">.NET 10 MemoryMappedFile (:18920)</td>
+            <td>GGUF v2/v3, SafeTensors, ONNX, Ollama</td>
+            <td><span class="badge-purple" data-gh-version="ash-forge/mind-forge" data-gh-template="{ver} Released">v2.1.0 Released</span></td>
+          </tr>
+          <tr>
+            <td><strong><a href="/diffusion-forge.html" style="color:var(--cyan-light)">Diffusion Forge</a></strong></td>
+            <td>From-scratch clean-room image model creation, <code>.dflat</code> VAE, SIMD inference &amp; serving</td>
+            <td class="td-mono">.NET 10 SIMD C# + CUDA/Vulkan (:18810)</td>
+            <td><code>HavenBundle</code> <code>.safetensors</code> + GGUF v3</td>
+            <td><span class="badge-green" data-gh-version="ash-forge/diffusion-forge" data-gh-template="{ver} Released">v0.5.0 Released</span></td>
+          </tr>
+          <tr>
+            <td><strong><a href="/lora-forge.html" style="color:var(--purple-light)">LoRA Forge</a></strong></td>
+            <td>Universal image &amp; video LoRA dataset, WD14/VLM captioning &amp; training studio</td>
+            <td class="td-mono">.NET 10 WPF + CLI + Web (:7865)</td>
+            <td>Universal Kohya/LoRA <code>.safetensors</code></td>
+            <td><span class="badge-green" data-gh-version="ash-forge/lora-forge" data-gh-template="{ver} Released">v0.4.4 Released</span></td>
+          </tr>
+          <tr>
+            <td><strong><a href="https://ash-forge.com/vocal-forge/" target="_blank" style="color:#f472b6">Vocal Forge ↗</a></strong></td>
+            <td>From-scratch 24 kHz voice model, vocal range profiler &amp; <code>HavenNeuralVocoder</code> studio</td>
+            <td class="td-mono">.NET 10 WPF + CLI + Web (:18940)</td>
+            <td><code>HavenVoiceBundle</code> + GGUF v3 <code>Q8_0</code></td>
+            <td><span class="badge-green" data-gh-version="ash-forge/vocal-forge" data-gh-template="{ver} Released">v0.3.1 Released</span></td>
+          </tr>
+          <tr>
+            <td><strong><a href="https://ash-forge.com/musical-forge/" target="_blank" style="color:#fbbf24">Musical Forge ↗</a></strong></td>
+            <td>From-scratch 48 kHz stereo music, HPSS stems, FGLA vocoder &amp; human biomechanics studio</td>
+            <td class="td-mono">.NET 10 WPF + CLI + Web (:18950)</td>
+            <td><code>HavenMusicBundle</code> + GGUF v3 <code>Q8_0</code></td>
+            <td><span class="badge-green" data-gh-version="ash-forge/musical-forge" data-gh-template="{ver} Released">v0.3.0 Released</span></td>
+          </tr>
+          <tr>
+            <td><strong><a href="https://ash-forge.com/video-forge/" target="_blank" style="color:#fb7185">Video Forge ↗</a></strong></td>
+            <td>From-scratch video, optical-flow scene cutter &amp; 25.84× 3D Causal <code>.vflat</code> Temporal DiT</td>
+            <td class="td-mono">.NET 10 WPF + CLI + Web (:18960)</td>
+            <td><code>HavenVideoBundle</code> + GGUF v3</td>
+            <td><span class="badge-green" data-gh-version="ash-forge/video-forge" data-gh-template="{ver} Released">v0.1.0 Released</span></td>
+          </tr>
+          <tr>
+            <td><strong><a href="https://ash-forge.com/mesh-forge/" target="_blank" style="color:var(--cyan-light)">Mesh Forge ↗</a></strong></td>
+            <td>From-scratch 3D mesh repair, DCT-4 Tri-Plane <code>.mflat</code> SDF &amp; watertight Dual Surface Nets</td>
+            <td class="td-mono">.NET 10 WPF + CLI + Web (:18990)</td>
+            <td><code>HavenMeshBundle</code> + <code>.glb</code>/<code>.obj</code>/<code>.stl</code></td>
+            <td><span class="badge-green" data-gh-version="ash-forge/mesh-forge" data-gh-template="{ver} Released">v0.1.0 Released</span></td>
+          </tr>
+          <tr>
+            <td><strong><a href="https://ash-forge.com/avatar-forge/" target="_blank" style="color:var(--purple-light)">Avatar Forge ↗</a></strong></td>
+            <td>24-bone skinned VRM 1.0 rig builder, 15-viseme WAV lip-sync &amp; BVH Motion DiT studio</td>
+            <td class="td-mono">.NET 10 WPF + CLI + Web (:19000)</td>
+            <td><code>HavenAvatarBundle</code> + VRM 1.0 <code>.vrm</code></td>
+            <td><span class="badge-green" data-gh-version="ash-forge/avatar-forge" data-gh-template="{ver} Released">v0.1.0 Released</span></td>
+          </tr>
+          <tr>
+            <td><strong><a href="https://ash-forge.com/arena-forge/" target="_blank" style="color:#fcd34d">Arena Forge ↗</a></strong></td>
+            <td>Blind A/B multimodal evaluation, Bradley-Terry ±95% CI, 8-case LLM bench &amp; Zero-NaN certifier</td>
+            <td class="td-mono">.NET 10 WPF + CLI + Web (:18980)</td>
+            <td>Haven Certified <code>.md</code> / <code>.json</code> cards</td>
+            <td><span class="badge-green" data-gh-version="ash-forge/arena-forge" data-gh-template="{ver} Released">v0.1.0 Released</span></td>
+          </tr>
+          <tr>
+            <td><strong><a href="/haven-diffusion.html" style="color:var(--ember-light)">Haven Diffusion</a></strong></td>
+            <td>Zero-dependency clean-room diffusion engine (SD1.5, SDXL, Flux.1, HavenDiT) &amp; Studio</td>
+            <td class="td-mono">Pure ISO C++20 (AVX2 / SSE)</td>
+            <td>OpenAI HTTP/SSE, PNG, Multi-LoRA, GGUF/Safetensors</td>
+            <td><span class="badge-ember" data-gh-version="ssfdre38/haven-diffusion" data-gh-template="{ver} Released">Open Source Live</span></td>
+          </tr>
+          <tr>
+            <td><strong><a href="/haven.html" style="color:var(--green-light)">Haven C++</a></strong></td>
+            <td>Bare-metal LLM inference &amp; Cloud TPU v6e StableHLO serving engine</td>
+            <td class="td-mono">Pure C++20 + OpenXLA PJRT</td>
+            <td>OpenAI HTTP/SSE (GGUF / BF16 / INT8)</td>
+            <td><span class="badge-green">TPU v6e Verified</span></td>
+          </tr>
+          <tr>
+            <td><strong><a href="/haven-server.html" style="color:var(--cyan-light)">Haven Server CS &amp; Android</a></strong></td>
+            <td>Full-stack AI control plane, Mesh VPN, Compute Grid v2, WhatsApp, Voice &amp; Android</td>
+            <td class="td-mono">C# .NET 10 + Kotlin Compose</td>
+            <td>OpenAI /v1/* · 64-bit HMB · SHA-256 OTA</td>
+            <td><span class="badge-cyan" data-gh-version="ssfdre38/haven-server-cs" data-gh-template="{ver} Released">Released</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="eco-grid">
+      <div class="eco-card">
+        <span class="eco-meta">10 ZERO-NUGET .NET 10 STUDIOS · ASH-FORGE.COM</span>
+        <h3>Ash Forge 10-Studio Foundry</h3>
+        <p>Complete end-to-end sovereign model foundry: Data, Mind, Diffusion, LoRA, Vocal, Musical, Video, Mesh, Avatar, and Arena Forge — all sharing zero-collision local ports and verified Haven/GGUF exports.</p>
+        <a href="/foundry.html" class="card-link">Explore All 10 Studios →</a>
+      </div>
+      <div class="eco-card">
+        <span class="eco-meta">VOICE · 48 KHZ STEREO MUSIC · 3D CAUSAL VIDEO</span>
+        <h3>Audio &amp; Video Forges</h3>
+        <p>Train custom neural voices (Vocal Forge), 48 kHz stereo FGLA music &amp; HPSS stems (Musical Forge v0.3.0), and 25.84× compressed 3D Causal Temporal DiT video models (Video Forge) with zero ffmpeg.</p>
+        <a href="https://ash-forge.com" target="_blank" class="card-link">Browse on ash-forge.com ↗</a>
+      </div>
+      <div class="eco-card">
+        <span class="eco-meta">3D MESH · VRM 1.0 AVATARS · BLIND A/B ARENA</span>
+        <h3>3D, Avatar &amp; Eval Forges</h3>
+        <p>Generate watertight DCT-4 Tri-Plane 3D meshes (Mesh Forge), 24-bone VRM 1.0 avatars with 15-viseme WAV lip-sync (Avatar Forge), and certify every weight via Bradley-Terry blind evaluation (Arena Forge).</p>
+        <a href="/foundry.html#mesh-forge" class="card-link">Inspect 3D &amp; Eval Specs →</a>
+      </div>
+      <div class="eco-card">
+        <span class="eco-meta">PURE C++20 · 9,871 TOK/S TPU V6E-4</span>
+        <h3>Haven C++ Engine</h3>
+        <p>Zero-Python C++20 inference engine compiling Gemma 4 and Ava 26B-A4B MoE directly onto Google Cloud TPU v6e HBM3 via OpenXLA PJRT — plus local AVX2 CPU acceleration.</p>
+        <a href="/haven.html" class="card-link">Explore Haven C++ →</a>
+      </div>
+      <div class="eco-card">
+        <span class="eco-meta">.NET 10 · &lt;309MS 400GB ZERO-COPY</span>
+        <h3>Mind Forge</h3>
+        <p>Visual architecture inspector and precision quantizer for LLMs. Inspect 400+ GB GGUF/SafeTensors weights in milliseconds, edit Jinja2 templates, SLERP merge, and publish to Ollama or Hugging Face.</p>
+        <a href="https://ash-forge.com/mind-forge/" target="_blank" class="card-link">Explore Mind Forge ↗</a>
+      </div>
+      <div class="eco-card">
+        <span class="eco-meta" data-gh-version="ssfdre38/haven-server-cs" data-gh-template="HAVEN AI SUITE {ver} · ANDROID STUDIO">HAVEN AI SUITE · ANDROID STUDIO</span>
+        <h3>Haven Server CS &amp; Android Studio</h3>
+        <p>Hardened .NET 10 full-stack control plane (evolved from Ash Server) uniting haven-cpp, haven-diffusion, haven-voice, Antigravity CLI, Multi-Provider Mesh VPN, Compute Grid v2, Dual-Mode WhatsApp, Hybrid RAG, and Haven AI Studio for Android.</p>
+        <a href="/haven-server.html" class="card-link">Explore Haven Server →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DESIGN PHILOSOPHY -->
+<section>
+  <div class="container">
+    <div class="ethos-box">
+      <div>
+        <div class="section-label green">Our Engineering Philosophy</div>
+        <h2>Software That Respects the User</h2>
+        <p>We build tools for people who want to actually create models — not spend three evenings debugging broken <code>conda</code> installs or getting told <em>&ldquo;skill issue&rdquo;</em> in a support server. Every release ships with real installers, clear plain-English errors, safe non-destructive defaults, standard open weight exports, and full user ownership of everything you train.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <a href="/lora-forge.html" class="btn-primary" style="justify-content:center" data-gh-version="ash-forge/lora-forge" data-gh-template="Try LoRA Forge {ver} →">Try LoRA Forge →</a>
+        <a href="/haven-diffusion.html" class="btn-ember" style="justify-content:center">Explore Haven Diffusion →</a>
+        <a href="/diffusion-forge.html" class="btn-cyan" style="justify-content:center">See Diffusion Forge →</a>
+        <a href="mailto:ssfdre38@gmail.com?subject=Barrer%20Software%20Commercial%20Licensing" class="btn-secondary" style="justify-content:center">Enterprise &amp; OEM Licensing →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">⬡ Grey Liquid Labs</div>
+        <p class="footer-desc">Independent AI research laboratory and native studio engineering — exploring model compression, AI autonomy, bare-metal inference, and accessible model creation.</p>
+      </div>
+      <div>
+        <h4>Products</h4>
+        <a href="/products.html">All Products</a>
+        <a href="/foundry.html">Ash Forge Foundry (10)</a>
+        <a href="/lora-forge.html">LoRA Forge</a>
+        <a href="/diffusion-forge.html">Diffusion Forge</a>
+        <a href="/haven-diffusion.html">Haven Diffusion</a>
+        <a href="/haven.html">Haven C++ Engine</a>
+        <a href="https://ash-forge.com" target="_blank">ash-forge.com ↗</a>
+      </div>
+      <div>
+        <h4>Research &amp; Projects</h4>
+        <a href="/research.html">All Papers</a>
+        <a href="/models.html">Published Models</a>
+        <a href="/ash.html">Ash AI System</a>
+        <a href="/haven-server.html">Haven Server</a>
+      </div>
+      <div>
+        <h4>Connect</h4>
+        <a href="https://github.com/ssfdre38" target="_blank">GitHub Profile</a>
+        <a href="https://huggingface.co/ssfdre38" target="_blank">HuggingFace</a>
+        <a href="https://ko-fi.com/ssfdre38" target="_blank">Support Research ♥</a>
+        <a href="mailto:ssfdre38@gmail.com">Commercial Licensing</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Grey Liquid Labs &amp; Barrer Software — Independent AI Research &amp; Native Studios</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+const btn = document.querySelector('.menu-toggle');
+const nav = document.querySelector('.nav');
+btn.addEventListener('click', () => { nav.classList.toggle('open'); btn.textContent = nav.classList.contains('open') ? '✕' : '☰'; });
+document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => { nav.classList.remove('open'); btn.textContent = '☰'; }));
+</script>
+
+<!-- Unified Network Hub Widget -->
+<div id="unified-network-hub" style="position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 99999; font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;">
+    <button id="unh-trigger" style="background: rgba(15, 15, 20, 0.85); border: 1px solid rgba(139, 92, 246, 0.25); color: #f8fafc; padding: 0.6rem 1.2rem; border-radius: 9999px; font-weight: 600; font-size: 0.85rem; cursor: pointer; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 4px 15px rgba(0,0,0,0.3); display: flex; align-items: center; gap: 0.5rem; transition: all 0.3s; height: 38px;">
+        <span style="color: #a855f7; font-size: 1rem; line-height: 1;">✦</span> Network Ecosystem
+    </button>
+    <div id="unh-menu" style="display: none; position: absolute; bottom: 3.5rem; right: 0; background: rgba(10, 10, 14, 0.95); border: 1px solid rgba(139, 92, 246, 0.25); border-radius: 14px; width: 240px; padding: 0.75rem; box-shadow: 0 -10px 30px rgba(0,0,0,0.5); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);">
+        <div style="font-size: 0.75rem; font-weight: 700; color: #64748b; padding: 0.25rem 0.5rem 0.5rem; border-bottom: 1px solid rgba(255,255,255,0.05); margin-bottom: 0.5rem; letter-spacing: 0.05em; text-transform: uppercase;">BARRER NETWORK</div>
+        <a href="https://barrersoftware.com" style="display: block; padding: 0.5rem; color: #e2e8f0; text-decoration: none; border-radius: 8px; transition: 0.2s;" onmouseover="this.style.background='rgba(139,92,246,0.1)'" onmouseout="this.style.background='transparent'">
+            <div style="font-weight: 600; font-size: 0.9rem;">Barrer Software</div>
+            <div style="font-size: 0.75rem; color: #94a3b8;">Main Software Portal</div>
+        </a>
+        <a href="https://grey-liquid.com" style="display: block; padding: 0.5rem; color: #e2e8f0; text-decoration: none; border-radius: 8px; transition: 0.2s;" onmouseover="this.style.background='rgba(139,92,246,0.1)'" onmouseout="this.style.background='transparent'">
+            <div style="font-weight: 600; font-size: 0.9rem;">Grey Liquid</div>
+            <div style="font-size: 0.75rem; color: #94a3b8;">Research &amp; Dev Labs</div>
+        </a>
+        <a href="https://ash-forge.com" style="display: block; padding: 0.5rem; color: #e2e8f0; text-decoration: none; border-radius: 8px; transition: 0.2s;" onmouseover="this.style.background='rgba(139,92,246,0.1)'" onmouseout="this.style.background='transparent'">
+            <div style="font-weight: 600; font-size: 0.9rem;">Ash Forge</div>
+            <div style="font-size: 0.75rem; color: #94a3b8;">Modular AI Ecosystem</div>
+        </a>
+        <a href="https://g4turbo.com" style="display: block; padding: 0.5rem; color: #e2e8f0; text-decoration: none; border-radius: 8px; transition: 0.2s;" onmouseover="this.style.background='rgba(139,92,246,0.1)'" onmouseout="this.style.background='transparent'">
+            <div style="font-weight: 600; font-size: 0.9rem;">G4 Turbo</div>
+            <div style="font-size: 0.75rem; color: #94a3b8;">Specialized Gemma Models</div>
+        </a>
+        <a href="https://haven.barrersoftware.com" style="display: block; padding: 0.5rem; color: #e2e8f0; text-decoration: none; border-radius: 8px; transition: 0.2s;" onmouseover="this.style.background='rgba(139,92,246,0.1)'" onmouseout="this.style.background='transparent'">
+            <div style="font-weight: 600; font-size: 0.9rem;">Haven AI Suite</div>
+            <div style="font-size: 0.75rem; color: #94a3b8;">Full-Stack Local AI Portal</div>
+        </a>
+    </div>
+</div>
+<script>
+(function() {
+  const sig = document.createElement('div');
+  sig.className = 'ecosystem-signature';
+  sig.style.textAlign = 'center';
+  sig.style.fontSize = '0.8rem';
+  sig.style.color = 'rgba(148, 163, 184, 0.6)';
+  sig.style.marginTop = '1rem';
+  sig.style.letterSpacing = '0.05em';
+  sig.innerHTML = '✦ Part of the <a href="https://barrersoftware.com" style="color: #a855f7; text-decoration: none; font-weight: 600;">Barrer Software Ecosystem</a> | <a href="https://ko-fi.com/ssfdre38" target="_blank" style="color: #ff5e5b; text-decoration: none; font-weight: 600;">☕ Support on Ko-fi</a>';
+  const footer = document.querySelector('footer');
+  if (footer) footer.appendChild(sig);
+  const trigger = document.getElementById('unh-trigger');
+  const menu = document.getElementById('unh-menu');
+  trigger.addEventListener('click', function(e) { e.stopPropagation(); menu.style.display = menu.style.display === 'none' ? 'block' : 'none'; });
+  document.addEventListener('click', function() { menu.style.display = 'none'; });
+  menu.addEventListener('click', function(e) { e.stopPropagation(); });
+})();
+</script>
+<script src="/assets/release-sync.js" defer></script>
+</body>
+</html>

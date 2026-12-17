@@ -25,18 +25,18 @@ a{color:inherit;text-decoration:none}
 
 /* HEADER */
 .header{position:sticky;top:0;z-index:100;background:rgba(8,8,16,0.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
-.nav{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;max-width:1100px;margin:0 auto;position:relative}
-.logo{display:flex;align-items:center;gap:10px;font-size:1.1rem;font-weight:700;color:var(--text);transition:opacity 0.2s}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;max-width:1180px;margin:0 auto;position:relative;gap:10px}
+.logo{display:flex;align-items:center;gap:10px;font-size:1.08rem;font-weight:700;color:var(--text);transition:opacity 0.2s;white-space:nowrap}
 .logo:hover{opacity:0.85}
-.logo-icon{color:var(--purple);font-size:1.4rem}
-.nav-links{display:flex;align-items:center;gap:8px}
-.nav-link{padding:8px 14px;border-radius:8px;font-size:0.9rem;font-weight:500;color:var(--text-muted);transition:color 0.2s,background 0.2s}
+.logo-icon{color:var(--purple);font-size:1.35rem}
+.nav-links{display:flex;align-items:center;gap:3px}
+.nav-link{padding:7px 10px;border-radius:8px;font-size:0.85rem;font-weight:500;color:var(--text-muted);transition:color 0.2s,background 0.2s;white-space:nowrap}
 .nav-link:hover{color:var(--text);background:rgba(139,92,246,0.08)}
 .nav-link.active{color:var(--purple-light)}
-.nav-btn{padding:8px 18px;border-radius:8px;border:1px solid var(--border-bright);color:var(--purple-light);font-size:0.9rem;font-weight:500;transition:background 0.2s,border-color 0.2s}
+.nav-btn{padding:7px 14px;border-radius:8px;border:1px solid var(--border-bright);color:var(--purple-light);font-size:0.85rem;font-weight:500;transition:background 0.2s,border-color 0.2s;white-space:nowrap;margin-left:4px}
 .nav-btn:hover{background:rgba(139,92,246,0.12);border-color:var(--purple)}
 .menu-toggle{display:none;background:none;border:1px solid var(--border);color:var(--text);padding:8px 12px;border-radius:8px;cursor:pointer;font-size:18px}
-@media(max-width:768px){
+@media(max-width:980px){
   .menu-toggle{display:block}
   .nav-links{display:none;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:rgba(8,8,16,0.98);border-bottom:1px solid var(--border);padding:16px;gap:8px}
   .nav.open .nav-links{display:flex}
@@ -121,7 +121,8 @@ a{color:inherit;text-decoration:none}
 .footer a{display:block;font-size:0.88rem;color:var(--text-muted);margin-bottom:8px;transition:color 0.2s}
 .footer a:hover{color:var(--purple-light)}
 .footer-bottom{border-top:1px solid var(--border);padding-top:20px;font-size:0.82rem;color:var(--text-dim)}
-.footer-bottom a{color:var(--text-dim);text-decoration:underline;text-underline-offset:3px}
+.footer-bottom a{display:inline;margin-bottom:0;font-size:inherit;color:var(--text-dim);text-decoration:underline;text-underline-offset:3px}
+.ecosystem-signature a{display:inline!important;margin-bottom:0!important;font-size:inherit!important}
 .footer-bottom a:hover{color:var(--purple-light)}
 
 /* HIDE/SHOW for filter */
@@ -135,10 +136,12 @@ a{color:inherit;text-decoration:none}
     <a href="/" class="logo"><span class="logo-icon">⬡</span>Grey Liquid Labs</a>
     <div class="nav-links">
       <a href="/" class="nav-link">Home</a>
-      <a href="/research.html" class="nav-link active">Research</a>
+      <a href="/products.html" class="nav-link">Products</a>
       <a href="/foundry.html" class="nav-link">Foundry</a>
+      <a href="/research.html" class="nav-link active">Research</a>
+      <a href="/ash.html" class="nav-link">Ash Bot</a>
+      <a href="/haven-server.html" class="nav-link">Haven Server</a>
       <a href="/haven.html" class="nav-link">Haven C++</a>
-      <a href="/ash.html" class="nav-link">Ash</a>
       <a href="/models.html" class="nav-link">Models</a>
       <a href="/about.html" class="nav-link">About</a>
       <a href="https://github.com/ssfdre38/grey-liquid-labs" target="_blank" class="nav-btn">GitHub ↗</a>
@@ -158,14 +161,19 @@ a{color:inherit;text-decoration:none}
 <div style="background:linear-gradient(135deg,rgba(6,182,212,0.06),rgba(139,92,246,0.04));border-bottom:1px solid rgba(6,182,212,0.15);padding:24px 0">
   <div class="container" style="max-width:960px">
     <div style="margin-bottom:20px">
-      <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--cyan);margin-bottom:6px">New Breakthrough — May 22, 2026</div>
-      <div style="font-size:1.05rem;font-weight:700;margin-bottom:6px">We mapped the "Stability Cliff" for Gemma 4, unlocking functional sub-3-bit reasoning.</div>
-      <div style="font-size:0.88rem;color:var(--text-muted);max-width:700px">A high-res single-layer "Knockout" sweep identified a precise **Resilient Zone (Layers 30-40)** in the e4b architecture. By applying **Surgical Anchoring**, we produced the first stable 4.5GB (sub-3-bit) model that preserves full logical and mathematical reasoning. <a href="https://github.com/ssfdre38/grey-liquid-labs/blob/main/papers/GREY_LIQUID_MOM_002_SURGICAL_ANCHORING.md" target="_blank" style="color:var(--cyan-light);font-weight:600">Read the methodology →</a></div>
+      <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--green-light);margin-bottom:6px">Sovereign Foundry Milestone — December 2026</div>
+      <div style="font-size:1.05rem;font-weight:700;margin-bottom:6px">Ash Forge 10-Studio Sovereign Foundry: Clean-Room Video, 48 kHz Music, 3D DCT-4 Tri-Plane, VRM 1.0 &amp; Blind Evaluation.</div>
+      <div style="font-size:0.88rem;color:var(--text-muted);max-width:740px">Shipped 10 zero-NuGet <code>.NET 10</code> creation &amp; certification studios — featuring 25.84× 3D Causal <code>.vflat</code> video latent compression (24.78 dB PSNR), Fast Griffin-Lim 48 kHz stereo mel vocoder (-13.2 dB round-trip), orthonormal DCT-4 Tri-Plane SDF + Dual Surface Nets watertight 3D extraction (&gt;85% hollow torus IoU), 24-bone skinned VRM 1.0 + 15-viseme WAV lip-sync, and Bradley-Terry ±95% CI certification. <a href="/foundry.html" style="color:var(--cyan-light);font-weight:600">Explore 10-Studio Foundry →</a> &nbsp;|&nbsp; <a href="https://ash-forge.com" target="_blank" style="color:var(--purple-light);font-weight:600">ash-forge.com ↗</a></div>
+    </div>
+    <div style="margin-bottom:20px;padding-top:16px;border-top:1px solid rgba(6,182,212,0.1)">
+      <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--cyan);margin-bottom:6px">Hardware &amp; Multimodal Milestone — November 2026</div>
+      <div style="font-size:1.05rem;font-weight:700;margin-bottom:6px">Physical Google Cloud TPU v6e Trillium Silicon Verification &amp; Ava 26B Multimodal Release.</div>
+      <div style="font-size:0.88rem;color:var(--text-muted);max-width:700px">Clean-room Pathways asynchronous execution validated on physical Cloud TPU v6e Trillium silicon delivering 2.2 PFLOPS matrix compute and 1.11M+ tasks/sec dispatch. Released the sovereign Ava 26B Multimodal companion model (22,704 steps) embedded with 1,084 HMB cognitive persistence soul anchors. <a href="/haven.html" style="color:var(--cyan-light);font-weight:600">Read Haven C++ specs →</a> &nbsp;|&nbsp; <a href="https://huggingface.co/ssfdre38/ava" target="_blank" style="color:var(--purple-light);font-weight:600">Download Ava 26B (HF) ↗</a></div>
     </div>
     <div style="opacity:0.8;padding-top:16px;border-top:1px solid rgba(6,182,212,0.1)">
-      <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--purple);margin-bottom:6px">Mathematical Milestone</div>
-      <div style="font-size:0.95rem;font-weight:700;margin-bottom:6px">Discovery of the FFN Expansion Ratio predictor for Q2_K compatibility.</div>
-      <div style="font-size:0.85rem;color:var(--text-muted);max-width:700px">FFN expansion ratio predicts Q2_K failure with 100% accuracy. Sliding Window Attention confirmed as failure amplifier. Experiment #8 reveals SWA in Gemma 4 is a physically distinct sub-architecture. <a href="https://github.com/ssfdre38/grey-liquid-labs/blob/main/papers/GREY_LIQUID_ARC_SUMMARY.md" target="_blank" style="color:var(--cyan-light);font-weight:600">Full arc summary →</a></div>
+      <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--purple);margin-bottom:6px">Compression &amp; Routing Milestones</div>
+      <div style="font-size:0.95rem;font-weight:700;margin-bottom:6px">Surgical Anchoring mapped the Stability Cliff, and Paper #006 proved Dynamic Slice Routing.</div>
+      <div style="font-size:0.85rem;color:var(--text-muted);max-width:700px">Identified the Resilient Zone (Layers 30-40) for sub-3-bit reasoning; FFN ratio predicts Q2_K compatibility with 100% accuracy; Neural Slice Router achieves real-time domain dispatch with semantic embedding anchors. <a href="https://github.com/ssfdre38/grey-liquid-labs/blob/main/papers/GREY_LIQUID_ARC_SUMMARY.md" target="_blank" style="color:var(--cyan-light);font-weight:600">Full arc summary →</a></div>
     </div>
   </div>
 </div>
@@ -484,15 +492,20 @@ a{color:inherit;text-decoration:none}
           <div style="font-size:0.85rem;font-weight:600;margin-bottom:4px">Domain LoRA Specialization</div>
           <div style="font-size:0.8rem;color:var(--text-dim)">Train code/math/text LoRA adapters, benchmark vs base</div>
         </div>
-        <div style="padding:12px;background:rgba(16,185,129,0.05);border:1px solid rgba(16,185,129,0.15);border-radius:8px">
-          <div style="font-size:0.75rem;font-weight:600;color:var(--green);margin-bottom:4px">EXPERIMENT #10</div>
-          <div style="font-size:0.85rem;font-weight:600;margin-bottom:4px">Router Accuracy</div>
-          <div style="font-size:0.8rem;color:var(--text-dim)">Embedding-similarity classifier for domain routing (&gt;90% target)</div>
+        <div style="padding:12px;background:rgba(16,185,129,0.05);border:1px solid rgba(16,185,129,0.25);border-radius:8px">
+          <div style="font-size:0.75rem;font-weight:600;color:var(--green-light);margin-bottom:4px">EXPERIMENT #10 — COMPLETE ✅</div>
+          <div style="font-size:0.85rem;font-weight:600;margin-bottom:4px">Neural Slice Router (Paper #006)</div>
+          <div style="font-size:0.8rem;color:var(--text-dim)">Dynamic semantic embedding-similarity classification achieves real-time domain dispatch across specialized slices without parameter bloat. Published in Paper #006.</div>
         </div>
         <div style="padding:12px;background:rgba(245,158,11,0.05);border:1px solid rgba(245,158,11,0.15);border-radius:8px">
           <div style="font-size:0.75rem;font-weight:600;color:var(--orange);margin-bottom:4px">EXPERIMENT #11</div>
           <div style="font-size:0.85rem;font-weight:600;margin-bottom:4px">MoM vs Single Model</div>
           <div style="font-size:0.8rem;color:var(--text-dim)">Does domain ensemble outperform equivalent general model?</div>
+        </div>
+        <div style="padding:12px;background:rgba(6,182,212,0.05);border:1px solid rgba(6,182,212,0.25);border-radius:8px">
+          <div style="font-size:0.75rem;font-weight:600;color:var(--cyan-light);margin-bottom:4px">EXPERIMENT #12 — COMPLETE ✅</div>
+          <div style="font-size:0.85rem;font-weight:600;margin-bottom:4px">Cloud TPU v6e Silicon &amp; Pathways Fabric</div>
+          <div style="font-size:0.8rem;color:var(--text-dim)">Physical silicon verification of Haven C++ on Google Cloud TPU v6e Trillium. 2.2 PFLOPS matrix GEMV compute, 1.11M+ tasks/sec Pathways async dispatch, 1.27 µs DMA transfers.</div>
         </div>
       </div>
     </div>
@@ -512,21 +525,21 @@ a{color:inherit;text-decoration:none}
     <div class="infra-grid">
       <div class="infra-card">
         <div class="infra-icon">🔥</div>
-        <h3>Ash Forge (10 Studios)</h3>
-        <div><span class="infra-badge csharp">Zero-NuGet .NET 10</span></div>
-        <p>Complete sovereign model creation foundry: Data, Mind, Diffusion, LoRA, Vocal, Musical (48 kHz FGLA vocoder), Video (25.84× 3D Causal .vflat), Mesh (DCT-4 Tri-Plane + Surface Nets), Avatar (VRM 1.0 + 15-viseme WAV lip-sync), and Arena Forge (Blind A/B Bradley-Terry Elo). <a href="/foundry.html" style="color:var(--cyan-light);font-weight:600">View all 10 studios →</a></p>
+        <h3>Ash Forge 10-Studio Foundry</h3>
+        <div><span class="infra-badge csharp">Zero-NuGet .NET 10 · 10 Studios</span></div>
+        <p>Complete sovereign model creation &amp; evaluation pipeline: Data, Mind, Diffusion, LoRA, Vocal, Musical, Video, Mesh, Avatar, and Arena Forge — outputting GGUF v3, SafeTensors, glTF 2.0 <code>.glb</code>, and VRM 1.0 <code>.vrm</code> artifacts with zero Python bloat. <a href="/foundry.html" style="color:var(--cyan-light);font-weight:600">Foundry specs →</a></p>
       </div>
       <div class="infra-card">
         <div class="infra-icon">🏛️</div>
-        <h3>haven-cpp</h3>
-        <div><span class="infra-badge cpp">ISO C++20 · TPU v6e</span></div>
-        <p>Bare-metal zero-Python LLM &amp; multimodal inference engine compiling Gemma 4 and Ava 26B-A4B MoE onto Google Cloud TPU v6e via OpenXLA PJRT (9,871.4 tok/s B=256) plus native CUDA and AVX2/FMA kernels. <a href="/haven.html" style="color:var(--cyan-light);font-weight:600">Benchmarks →</a></p>
+        <h3>Haven C++ Engine</h3>
+        <div><span class="infra-badge cpp">C++20 / TPU v6e</span></div>
+        <p>Sovereign, bare-metal C++20 companion engine with a clean-room Pathways asynchronous execution graph (1.11M+ tasks/sec), 12 distributed subsystems, 17 on-demand plugins, and physical Google Cloud TPU v6e Trillium silicon validation. <a href="/haven.html" style="color:var(--cyan-light);font-weight:600">Read specs →</a></p>
       </div>
       <div class="infra-card">
         <div class="infra-icon">🎨</div>
-        <h3>haven-diffusion &amp; haven-voice</h3>
-        <div><span class="infra-badge cpp">Clean-Room C++20</span></div>
-        <p>Zero-dependency C++20 image diffusion and neural voice runtimes consuming HavenBundle / HavenVoiceBundle SafeTensors &amp; GGUF v3 weights forged inside Ash Forge studios.</p>
+        <h3>Haven Diffusion &amp; Haven Voice</h3>
+        <div><span class="infra-badge cpp">Pure ISO C++20 · Zero-Dep</span></div>
+        <p>Clean-room ISO C++20 inference backends for diffusion (SD 1.5, SDXL, Flux.1, DiffusionForge <code>HavenBundle</code> with AVX2 Winograd &amp; FlashAttention-2) and standalone neural voice synthesis feeding Haven Server &amp; Sanctuary. <a href="/haven-diffusion.html" style="color:var(--cyan-light);font-weight:600">Diffusion specs →</a></p>
       </div>
       <div class="infra-card">
         <div class="infra-icon">⚡</div>
@@ -536,15 +549,21 @@ a{color:inherit;text-decoration:none}
       </div>
       <div class="infra-card">
         <div class="infra-icon">🔧</div>
-        <h3>ash-server / haven-server-cs</h3>
-        <div><span class="infra-badge csharp">C# / ASP.NET Core</span></div>
-        <p>Hardened .NET 10 autonomous agent and AI control plane powering Ash and the Haven AI Suite — uniting local LLMs, Diffusion, Voice, Hybrid RAG, Compute Grid v2, and 64-bit HMB persistence.</p>
+        <h3>haven-server-cs</h3>
+        <div><span class="infra-badge csharp">C# / .NET 10 Control Plane</span></div>
+        <p>Hardened .NET 10 sovereign AI control plane (evolved from ash-server &amp; OpenClaw). Unites haven-cpp, haven-diffusion, Antigravity CLI, Compute Grid v2, Multi-Provider Mesh VPN, Dual-Mode WhatsApp, Local Voice, Hybrid RAG, and SHA-256 OTA. <a href="/haven-server.html" style="color:var(--cyan-light);font-weight:600">Server specs →</a></p>
+      </div>
+      <div class="infra-card">
+        <div class="infra-icon">✨</div>
+        <h3>Haven AI Suite &amp; Android Studio</h3>
+        <div><span class="infra-badge csharp">v2.1.3 · Android v1.2.0</span></div>
+        <p>All-in-one local AI suite uniting <code>haven-server-cs</code> (:18799), <code>haven-cpp</code> (:11436), <code>haven-diffusion</code> (:1235), and shared 64-bit HMB persistence — paired with native Kotlin Haven AI Studio for Android. <a href="https://haven.barrersoftware.com" target="_blank" style="color:var(--purple-light);font-weight:600">Haven portal ↗</a></p>
       </div>
       <div class="infra-card">
         <div class="infra-icon">🏗️</div>
-        <h3>gemma4-turbo &amp; Ava MoE Pipeline</h3>
+        <h3>gemma4-turbo Pipeline</h3>
         <div><span class="infra-badge pipeline">Quantization Pipeline</span></div>
-        <p>Custom quantization pipeline producing vision-preserved IQ4_XS and Ava 26B-A4B MoE model variants targeting consumer RAM and edge TPU deployments (33K+ total downloads).</p>
+        <p>Custom quantization pipeline producing IQ4_XS model variants from Google's Gemma 4 architecture. Targets 8GB consumer RAM devices. Used to produce all published gemma4-turbo variants (21K+ community downloads).</p>
       </div>
     </div>
   </div>
@@ -567,11 +586,16 @@ a{color:inherit;text-decoration:none}
       </div>
       <div>
         <h4>Projects</h4>
+        <a href="/products.html">Products Hub</a>
         <a href="/foundry.html">Ash Forge Foundry (10)</a>
-        <a href="/haven.html">Haven C++ Engine</a>
+        <a href="/lora-forge.html">LoRA Forge</a>
+        <a href="/diffusion-forge.html">Diffusion Forge</a>
+        <a href="/haven-diffusion.html">Haven Diffusion</a>
         <a href="/ash.html">Ash AI System</a>
+        <a href="/haven-server.html">Haven Server</a>
+        <a href="/haven.html">Haven C++ Engine</a>
         <a href="/models.html">Published Models</a>
-        <a href="https://ash-forge.com" target="_blank">ash-forge.com ↗</a>
+        <a href="https://github.com/ssfdre38/grey-liquid-labs">GitHub</a>
       </div>
       <div>
         <h4>Connect</h4>
@@ -617,6 +641,62 @@ if (hash && ['compression','autonomy','architecture','infrastructure'].includes(
   tabs.forEach(t => { t.classList.remove('active'); if(t.dataset.filter === hash) t.classList.add('active'); });
   sections.forEach(sec => { if(sec.dataset.track !== hash) sec.classList.add('hidden'); else sec.classList.remove('hidden'); });
 }
+</script>
+
+<!-- Unified Network Hub Widget -->
+<div id="unified-network-hub" style="position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 99999; font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;">
+    <button id="unh-trigger" style="background: rgba(15, 15, 20, 0.85); border: 1px solid rgba(139, 92, 246, 0.25); color: #f8fafc; padding: 0.6rem 1.2rem; border-radius: 9999px; font-weight: 600; font-size: 0.85rem; cursor: pointer; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 4px 15px rgba(0,0,0,0.3); display: flex; align-items: center; gap: 0.5rem; transition: all 0.3s; height: 38px;">
+        <span style="color: #a855f7; font-size: 1rem; line-height: 1;">✦</span> Network Ecosystem
+    </button>
+    <div id="unh-menu" style="display: none; position: absolute; bottom: 3.5rem; right: 0; background: rgba(10, 10, 14, 0.95); border: 1px solid rgba(139, 92, 246, 0.25); border-radius: 14px; width: 240px; padding: 0.75rem; box-shadow: 0 -10px 30px rgba(0,0,0,0.5); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);">
+        <div style="font-size: 0.75rem; font-weight: 700; color: #64748b; padding: 0.25rem 0.5rem 0.5rem; border-bottom: 1px solid rgba(255,255,255,0.05); margin-bottom: 0.5rem; letter-spacing: 0.05em; text-transform: uppercase;">BARRER NETWORK</div>
+        <a href="https://barrersoftware.com" style="display: block; padding: 0.5rem; color: #e2e8f0; text-decoration: none; border-radius: 8px; transition: 0.2s;" onmouseover="this.style.background='rgba(139,92,246,0.1)'" onmouseout="this.style.background='transparent'">
+            <div style="font-weight: 600; font-size: 0.9rem;">Barrer Software</div>
+            <div style="font-size: 0.75rem; color: #94a3b8;">Main Software Portal</div>
+        </a>
+        <a href="https://grey-liquid.com" style="display: block; padding: 0.5rem; color: #e2e8f0; text-decoration: none; border-radius: 8px; transition: 0.2s;" onmouseover="this.style.background='rgba(139,92,246,0.1)'" onmouseout="this.style.background='transparent'">
+            <div style="font-weight: 600; font-size: 0.9rem;">Grey Liquid</div>
+            <div style="font-size: 0.75rem; color: #94a3b8;">Research & Dev Labs</div>
+        </a>
+        <a href="https://ash-forge.com" style="display: block; padding: 0.5rem; color: #e2e8f0; text-decoration: none; border-radius: 8px; transition: 0.2s;" onmouseover="this.style.background='rgba(139,92,246,0.1)'" onmouseout="this.style.background='transparent'">
+            <div style="font-weight: 600; font-size: 0.9rem;">Ash Forge</div>
+            <div style="font-size: 0.75rem; color: #94a3b8;">Modular AI Ecosystem</div>
+        </a>
+        <a href="https://g4turbo.com" style="display: block; padding: 0.5rem; color: #e2e8f0; text-decoration: none; border-radius: 8px; transition: 0.2s;" onmouseover="this.style.background='rgba(139,92,246,0.1)'" onmouseout="this.style.background='transparent'">
+            <div style="font-weight: 600; font-size: 0.9rem;">G4 Turbo</div>
+            <div style="font-size: 0.75rem; color: #94a3b8;">Specialized Gemma Models</div>
+        </a>
+        <a href="https://haven.barrersoftware.com" style="display: block; padding: 0.5rem; color: #e2e8f0; text-decoration: none; border-radius: 8px; transition: 0.2s;" onmouseover="this.style.background='rgba(139,92,246,0.1)'" onmouseout="this.style.background='transparent'">
+            <div style="font-weight: 600; font-size: 0.9rem;">Haven AI Suite</div>
+            <div style="font-size: 0.75rem; color: #94a3b8;">Full-Stack Local AI Portal</div>
+        </a>
+    </div>
+</div>
+<script>
+    (function() {
+        const trigger = document.getElementById('unh-trigger');
+        const menu = document.getElementById('unh-menu');
+        if (trigger && menu) {
+            trigger.addEventListener('click', function(e) {
+                e.stopPropagation();
+                menu.style.display = menu.style.display === 'none' ? 'block' : 'none';
+            });
+            document.addEventListener('click', function() {
+                menu.style.display = 'none';
+            });
+            menu.addEventListener('click', function(e) {
+                e.stopPropagation();
+            });
+            trigger.addEventListener('mouseover', function() {
+                trigger.style.borderColor = 'rgba(139, 92, 246, 0.6)';
+                trigger.style.boxShadow = '0 0 15px rgba(139, 92, 246, 0.3)';
+            });
+            trigger.addEventListener('mouseout', function() {
+                trigger.style.borderColor = 'rgba(139, 92, 246, 0.25)';
+                trigger.style.boxShadow = '0 4px 15px rgba(0,0,0,0.3)';
+            });
+        }
+    })();
 </script>
 </body>
 </html>
